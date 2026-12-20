@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="30" y1="20" x2="590" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDFBF9" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#EFE7E1" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8A3040" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#8A3040" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#2B0A10" flood-opacity="0.2"/>
+    </filter>
+    <clipPath id="growthReveal">
+      <rect x="58" y="300" width="504" height="0">
+        <animate attributeName="y" from="300" to="70" dur="1.5s" begin="0.2s" fill="freeze"/>
+        <animate attributeName="height" from="0" to="230" dur="1.5s" begin="0.2s" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect x="22" y="20" width="576" height="320" rx="28" fill="url(#panel)" stroke="#E6DED8" filter="url(#cardShadow)"/>
+
+  <rect x="58" y="54" width="150" height="12" rx="6" fill="#CFC3BB"/>
+  <rect x="58" y="80" width="96" height="9" rx="4.5" fill="#E1D7D0"/>
+
+  <g stroke="#E6DED8" stroke-width="2" opacity="0.7">
+    <path d="M58 140H562"/>
+    <path d="M58 200H562"/>
+    <path d="M58 260H562"/>
+  </g>
+
+  <g clip-path="url(#growthReveal)">
+    <path d="M70 260C132 244 168 224 214 230C268 238 292 182 342 176C398 170 424 126 474 112C512 101 540 92 558 70L558 300H70V260Z" fill="url(#area)"/>
+    <path d="M70 260C132 244 168 224 214 230C268 238 292 182 342 176C398 170 424 126 474 112C512 101 540 92 558 70" stroke="#7A2431" stroke-width="6" stroke-linecap="round"/>
+
+    <g fill="#FDFBF9" stroke="#B68D5B" stroke-width="4">
+      <circle cx="214" cy="230" r="7"/>
+      <circle cx="342" cy="176" r="7"/>
+      <circle cx="474" cy="112" r="7"/>
+      <circle cx="558" cy="70" r="7"/>
+    </g>
+  </g>
+
+  <g transform="translate(86 246)">
+    <circle cx="0" cy="0" r="18" fill="#B68D5B" opacity="0.16"/>
+    <path d="M-8 2L-2 8L10 -8" stroke="#7A2431" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(496 246)">
+    <rect x="0" y="0" width="66" height="52" rx="12" fill="#FFFFFF" stroke="#E6DED8"/>
+    <path d="M14 34L26 24L38 30L52 14" stroke="#7A2431" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 14H52V22" stroke="#B68D5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

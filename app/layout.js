@@ -4,9 +4,6 @@ export const metadata = {
   title: "Maliyyəci.az MMC | Maliyyə dünyasının aydın yolu",
   description:
     "Maliyyəci.az MMC — mühasibatlıq, vergi və audit xidmətləri. Biznesinizin maliyyə işlərini peşəkarlara həvalə edin.",
-  icons: {
-    icon: "/assets/logo.webp",
-  },
 };
 
 export const viewport = {
@@ -15,7 +12,14 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="az">
+    <html lang="az" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

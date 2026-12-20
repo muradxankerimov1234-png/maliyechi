@@ -1,69 +1,105 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import RichText from "./RichText";
 
-function ServiceCard({ service }) {
-  const [open, setOpen] = useState(false);
-
+function ServiceCard({ service, onOpen, index }) {
   return (
     <article
-      className={`card service-card ${open ? "open" : ""}`}
-      onClick={() => setOpen((v) => !v)}
+      className="card service-card"
+      data-reveal
+      style={{ transitionDelay: `${index * 80}ms` }}
+      onClick={() => onOpen(service)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          setOpen((v) => !v);
+          onOpen(service);
         }
       }}
       tabIndex={0}
       role="button"
-      aria-expanded={open}
+      aria-haspopup="dialog"
       aria-label={`${service.title} - ətraflı məlumat`}
     >
       <div className="icon">{service.icon}</div>
       <h3>{service.title}</h3>
-      <p>{service.text}</p>
+      <div className="card-text">
+        <RichText text={service.card} />
+      </div>
       <div className="card-more-hint">
-        <span>{open ? "Gizlət" : "Ətraflı bax"}</span>
-        <span className={`card-more-arrow ${open ? "is-open" : ""}`} aria-hidden="true">
+        <span>Ətraflı bax</span>
+        <span className="card-more-arrow" aria-hidden="true">
           ›
         </span>
-      </div>
-
-      <div className="service-details" aria-hidden={!open}>
-        <div className="service-details-inner">
-          <div className="service-details-divider" aria-hidden="true" />
-          {service.intro ? <p className="service-intro">{service.intro}</p> : null}
-
-          {service.points && service.points.length > 0 ? (
-            <div className="service-block">
-              <p className="service-block-title">Göstərdiyimiz xidmətlər:</p>
-              <ul>
-                {service.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
-          {service.offer ? (
-            <div className="service-block">
-              <p className="service-block-title">Biz nə təklif edirik?</p>
-              <p className="service-offer">{service.offer}</p>
-            </div>
-          ) : null}
-        </div>
       </div>
     </article>
   );
 }
 
 export default function ServiceCards({ services }) {
+  const [active, setActive] = useState(null);
+
+  useEffect(() => {
+    if (!active) return;
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setActive(null);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [active]);
+
   return (
-    <div className="cards">
-      {services.map((service) => (
-        <ServiceCard key={service.title} service={service} />
-      ))}
-    </div>
+    <>
+      <div className="cards">
+        {services.map((service, index) => (
+          <ServiceCard
+            key={service.title}
+            service={service}
+            index={index}
+            onOpen={setActive}
+          />
+        ))}
+      </div>
+
+      {active && (
+        <div
+          className="service-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={active.title}
+          onClick={() => setActive(null)}
+        >
+          <div className="service-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="service-modal-close"
+              onClick={() => setActive(null)}
+              aria-label="Bağla"
+            >
+              ×
+            </button>
+
+            <div className="service-modal-head">
+              <div className="icon">{active.icon}</div>
+              <div>
+                <p className="service-modal-kicker">Xidmət haqqında</p>
+                <h3>{active.title}</h3>
+              </div>
+            </div>
+
+            <RichText text={active.card} className="modal-card-text" />
+            <RichText text={active.content} className="modal-details" />
+          </div>
+        </div>
+      )}
+    </>
   );
 }
