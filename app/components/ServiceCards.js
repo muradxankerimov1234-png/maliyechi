@@ -87,16 +87,18 @@ export default function ServiceCards({ services }) {
               ×
             </button>
 
-            <div className="service-modal-head">
-              <div className="icon">{active.icon}</div>
-              <div>
-                <p className="service-modal-kicker">Xidmət haqqında</p>
-                <h3>{active.title}</h3>
+            <div className="service-modal-scroll">
+              <div className="service-modal-head">
+                <div className="icon">{active.icon}</div>
+                <div>
+                  <p className="service-modal-kicker">Xidmət haqqında</p>
+                  <h3>{active.title}</h3>
+                </div>
               </div>
-            </div>
 
-            <RichText text={active.card} className="modal-card-text" />
-            <RichText text={active.content} className="modal-details" />
+              <RichText text={active.card} className="modal-card-text" />
+              <RichText text={active.content} className="modal-details" />
+            </div>
           </div>
         </div>
       )}

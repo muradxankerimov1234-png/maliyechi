@@ -1,10 +1,10 @@
-export const aboutContent = `“Maliyyəçi” şirkətinin əsas məqsədi fəaliyyətə başladığı ilk gündən etibarən hər bir müştərinin biznes ehtiyaclarını və maraqlarını dərindən anlayaraq, onların davamlı inkişafına və qarşıya qoyduğu məqsədlərə çatmasına dəstək olmaqdır.
+export const aboutContent = `**Maliyyəçi.az MMC** 2023-cü ildə **İlkin Kazımov** tərəfindən təsis edilmişdir. Şirkət fəaliyyətə başladığı gündən etibarən mühasibatlıq, maliyyə, vergi və audit sahələrində peşəkar xidmətlər göstərərək sahibkarların və müəssisələrin etibarlı maliyyə tərəfdaşına çevrilməyi hədəfləyir.
 
-Biz mühasibatlıq, maliyyə, vergi və audit sahələrində təqdim etdiyimiz peşəkar konsaltinq xidmətləri ilə şirkətlərin maliyyə proseslərinin daha səmərəli idarə olunmasına, xərclərin optimallaşdırılmasına və vergi öhdəliklərinin düzgün yerinə yetirilməsinə kömək edirik.
+Məqsədimiz müştərilərimizin maliyyə proseslərini daha səmərəli, şəffaf və düzgün şəkildə idarə etmələrinə dəstək olmaq, onların biznes fəaliyyətinin inkişafına töhfə verməkdir.
 
-Peşəkar yanaşmamız, məsuliyyətimiz və keyfiyyətə verdiyimiz önəm sayəsində müştərilərimiz öz bizneslərinin inkişafına fokuslana, maliyyə məsələlərini isə etibarlı mütəxəssislərə həvalə edə bilərlər.
+Peşəkar yanaşmamız, məsuliyyətli xidmətimiz və müştəri məmnuniyyətinə əsaslanan fəaliyyətimizlə biznesinizin maliyyə yükünü üzərinizdən götürürük.
 
-**Bizim üçün hər bir müştərinin uğuru həm də bizim uğurumuzdur.**`;
+**Maliyyəçi.az MMC – Maliyyə işlərinizi bizə həvalə edin, siz biznesinizin inkişafına fokuslanın!**`;
 
 export const services = [
   {

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import FooterYear from "./components/FooterYear";
 import ServiceCards from "./components/ServiceCards";
+import ServiceDetails from "./components/ServiceDetails";
 import ScrollEffects from "./components/ScrollEffects";
 import NavMenu from "./components/NavMenu";
 import {
@@ -49,6 +50,15 @@ const checks = [
   "Vergi bəyannamələri və vergi öhdəlikləri",
   "Dividend vergisi üzrə dəstək",
   "Audit və maliyyə məsləhətləri",
+];
+
+const values = [
+  "Peşəkarlıq",
+  "Şəffaflıq",
+  "Sürət",
+  "Təcrübə",
+  "Nəticə",
+  "Etibarlılıq",
 ];
 
 export default function Home() {
@@ -143,6 +153,7 @@ export default function Home() {
               </p>
             </div>
             <ServiceCards services={services} />
+            <ServiceDetails />
           </div>
         </section>
 
@@ -171,6 +182,12 @@ export default function Home() {
             <div className="about-copy" data-reveal>
               <span className="kicker">Haqqımızda</span>
               <h2>Siz biznesinizə fokuslanın, maliyyə işlərini bizə həvalə edin.</h2>
+              <div className="founder">
+                <span className="founder-label">Təsisçi</span>
+                <strong>İlkin Kazımov</strong>
+                <span className="founder-divider" aria-hidden="true"></span>
+                <span className="founder-year">2023</span>
+              </div>
               <RichText text={aboutContent} className="about-text" />
               <ul className="checks">
                 {checks.map((item, index) => (
@@ -224,6 +241,27 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <div className="values-marquee" aria-label="Dəyərlərimiz">
+          <div className="values-marquee-track">
+            {[0, 1].map((group) => (
+              <div
+                className="values-marquee-group"
+                key={group}
+                aria-hidden={group === 1}
+              >
+                {values.map((value) => (
+                  <span key={`${group}-${value}`}>
+                    {value}
+                    <span className="values-marquee-dot" aria-hidden="true">
+                      •
+                    </span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
         <section className="process">
           <div className="wrap">
