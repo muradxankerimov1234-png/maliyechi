@@ -14,25 +14,12 @@ import { services, aboutContent } from "./data/serviceContent";
 
 
 const steps = [
-  {
-    number: 1,
-    label: "MÜRACİƏT",
-    title: "Bizimlə əlaqə saxlayın",
-    text: "Ehtiyaclarınızı bizə bildirin, ilkin məlumatları paylaşın.",
-  },
-  {
-    number: 2,
-    label: "PLANLAMA",
-    title: "Uyğun həll müəyyən edək",
-    text: "Şirkətinizin ehtiyaclarına uyğun xidmət istiqamətləri dəqiqləşdirilsin.",
-  },
-  {
-    number: 3,
-    label: "İCRA",
-    title: "Prosesi bizə həvalə edin",
-    text: "Razılaşdırılmış işlər həyata keçirilsin, siz biznesinizə fokuslanın.",
-  },
-];
+  { number: 1, label: "MÜRACİƏT", title: "Müraciət edin", text: "Biz sizi dinləyək!" },
+  { number: 2, label: "TƏHLİL", title: "Təhlil edək", text: "Vergi risklərinizi müəyyənləşdirək!" },
+  { number: 3, label: "HƏLL", title: "Həll təklif edək", text: "Sizə uyğun vergi strategiyası hazırlayaq!" },
+  { number: 4, label: "ƏMƏKDAŞLIQ", title: "Əməkdaşlığa başlayaq", text: "Rəsmi və şəffaf xidmət göstərək!" },
+  { number: 5, label: "NƏTİCƏ", title: "Biz idarə edək", text: "Siz biznesinizin inkişafına fokuslanın!" },
+]
 
 const approaches = [
   {
@@ -84,16 +71,38 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="hero" id="home">
-          <div className="wrap hero-inner">
-            <div className="hero-copy" data-reveal>
-              <span className="eyebrow">Maliyyəci.az MMC</span>
-              <h1>Biznesinizin maliyyə yükünü bizə həvalə edin.</h1>
-              <p>
-                Mühasibatlıq, vergi və audit xidmətləri ilə maliyyə
-                proseslərinizi peşəkar yanaşma əsasında idarə etməyə kömək
-                edirik.
-              </p>
+        <section className="hero hero-about" id="home">
+          <div className="wrap about-grid">
+            <div className="about-panel" data-reveal>
+              <div className="about-panel-content">
+                <span className="eyebrow">Maliyyə dünyasının aydın yolu</span>
+                <div className="big" data-count-to={100} data-count-suffix="+">100+</div>
+                <p>
+                  Şirkətin etibarlı vergi və mühasibatlıq tərəfdaşı olmağı hədəfləyən
+                  peşəkar xidmət yanaşması.
+                </p>
+              </div>
+              <Image
+                src="/assets/finance-insight.svg"
+                alt=""
+                aria-hidden="true"
+                width={210}
+                height={210}
+                className="about-panel-art"
+                unoptimized
+              />
+              <strong>Maliyyəci.az MMC</strong>
+            </div>
+            <div className="about-copy" data-reveal>
+              <span className="kicker">Ana səhifə / Haqqımızda</span>
+              <h1 className="about-home-title">Siz biznesinizə fokuslanın, vergi və mühasibatlıq işlərini bizə həvalə edin.</h1>
+              <div className="founder">
+                <span className="founder-label">Təsisçi</span>
+                <strong>İlkin Kazımov</strong>
+                <span className="founder-divider" aria-hidden="true"></span>
+                <span className="founder-year">2023</span>
+              </div>
+              <RichText text={aboutContent} className="about-text" />
               <div className="hero-actions">
                 <a className="btn" href="#contact">
                   Müraciət et
@@ -102,16 +111,6 @@ export default function Home() {
                   Xidmətlərimiz
                 </a>
               </div>
-            </div>
-            <div className="hero-visual" data-reveal>
-              <Image
-                src="/assets/finance-hero.svg"
-                alt="Maliyyə hesabatları, analitika və artan göstəricilər"
-                width={560}
-                height={480}
-                priority
-                unoptimized
-              />
             </div>
           </div>
         </section>
@@ -154,56 +153,6 @@ export default function Home() {
             </div>
             <ServiceCards services={services} />
             <ServiceDetails />
-          </div>
-        </section>
-
-        <section id="about">
-          <div className="wrap about-grid">
-            <div className="about-panel" data-reveal>
-              <div className="about-panel-content">
-                <span className="eyebrow">Maliyyə dünyasının aydın yolu</span>
-                <div className="big" data-count-to={100} data-count-suffix="+">100+</div>
-                <p>
-                  Şirkətin etibarlı maliyyə tərəfdaşı olmağı hədəfləyən peşəkar
-                  xidmət yanaşması.
-                </p>
-              </div>
-              <Image
-                src="/assets/finance-insight.svg"
-                alt=""
-                aria-hidden="true"
-                width={210}
-                height={210}
-                className="about-panel-art"
-                unoptimized
-              />
-              <strong>Maliyyəci.az MMC</strong>
-            </div>
-            <div className="about-copy" data-reveal>
-              <span className="kicker">Haqqımızda</span>
-              <h2>Siz biznesinizə fokuslanın, maliyyə işlərini bizə həvalə edin.</h2>
-              <div className="founder">
-                <span className="founder-label">Təsisçi</span>
-                <strong>İlkin Kazımov</strong>
-                <span className="founder-divider" aria-hidden="true"></span>
-                <span className="founder-year">2023</span>
-              </div>
-              <RichText text={aboutContent} className="about-text" />
-              <ul className="checks">
-                {checks.map((item, index) => (
-                  <li
-                    key={item}
-                    data-reveal
-                    style={{ transitionDelay: `${index * 70}ms` }}
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <a className="btn" href="#contact">
-                Əməkdaşlığa başla
-              </a>
-            </div>
           </div>
         </section>
 
@@ -263,14 +212,14 @@ export default function Home() {
           </div>
         </div>
 
-        <section className="process">
+                <section className="process">
           <div className="wrap">
             <div className="section-head" data-reveal>
               <span className="kicker">Əməkdaşlıq prosesi</span>
-              <h2>Bizimlə işləmək rahatdır</h2>
-              <p>Müraciətdən xidmətin təşkili və proseslərin izlənməsinədək.</p>
+              <h2>Bizimlə əməkdaşlıq necə başlayır?</h2>
+              <p>Müraciətdən nəticəyədək sadə və şəffaf yol.</p>
             </div>
-            <div className="steps">
+            <div className="steps steps-5">
               {steps.map((step, index) => (
                 <div
                   className="step"
@@ -293,6 +242,9 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <p className="process-slogan" data-reveal>
+              <strong>Maliyyəçi.az – Vergi yükünüzü azaldın, qazancınızı qoruyun!</strong>
+            </p>
           </div>
         </section>
 

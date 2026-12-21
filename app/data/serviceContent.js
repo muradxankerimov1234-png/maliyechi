@@ -1,10 +1,14 @@
-export const aboutContent = `**Maliyyəçi.az MMC** 2023-cü ildə **İlkin Kazımov** tərəfindən təsis edilmişdir. Şirkət fəaliyyətə başladığı gündən etibarən mühasibatlıq, maliyyə, vergi və audit sahələrində peşəkar xidmətlər göstərərək sahibkarların və müəssisələrin etibarlı maliyyə tərəfdaşına çevrilməyi hədəfləyir.
+export const aboutContent = `**Maliyyəçi.az MMC** 2023-cü ildə **İlkin Kazımov** tərəfindən təsis edilmişdir. Şirkətimiz fəaliyyətə başladığı gündən etibarən vergi və mühasibatlıq sahəsində peşəkar xidmətlər göstərərək sahibkarların və müəssisələrin etibarlı vergi tərəfdaşına çevrilməyi hədəfləyir.
 
-Məqsədimiz müştərilərimizin maliyyə proseslərini daha səmərəli, şəffaf və düzgün şəkildə idarə etmələrinə dəstək olmaq, onların biznes fəaliyyətinin inkişafına töhfə verməkdir.
+Əsas məqsədimiz müştərilərimizin vergi öhdəliklərinin düzgün və vaxtında yerinə yetirilməsini təmin etmək, mövcud qanunvericiliyin verdiyi imkanlardan səmərəli istifadə etməklə vergi yükünün optimallaşdırılmasına dəstək olmaq və potensial vergi risklərini minimuma endirməkdir.
 
-Peşəkar yanaşmamız, məsuliyyətli xidmətimiz və müştəri məmnuniyyətinə əsaslanan fəaliyyətimizlə biznesinizin maliyyə yükünü üzərinizdən götürürük.
+Vergi hesabatlarının hazırlanması, vergi bəyannamələrinin təqdim edilməsi, vergi borclarının və risklərinin təhlili, vergi yoxlamaları zamanı peşəkar dəstək və vergi məsləhətləri istiqamətində göstərdiyimiz xidmətlərlə sahibkarların maliyyə maraqlarını qorumağa çalışırıq.
 
-**Maliyyəçi.az MMC – Maliyyə işlərinizi bizə həvalə edin, siz biznesinizin inkişafına fokuslanın!**`;
+Peşəkar yanaşmamız, məsuliyyətli xidmətimiz və fərdi həllərimizlə biznesinizin vergi proseslərini daha şəffaf, düzgün və səmərəli idarə etməsinə kömək edirik.
+
+Məqsədimiz sadəcə vergi hesabatları hazırlamaq deyil, biznesinizin vergi yükünü qanuni çərçivədə optimallaşdıraraq daha sağlam maliyyə gələcəyi qurmağınıza dəstək olmaqdır.
+
+**Maliyyəçi.az MMC – Vergidə düzgün seçim, biznesdə etibarlı gələcək!**`;
 
 export const services = [
   {

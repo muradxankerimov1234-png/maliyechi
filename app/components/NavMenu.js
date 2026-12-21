@@ -2,12 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-const aboutChecks = [
-  "Mühasibatlıq və maliyyə uçotu",
-  "Vergi bəyannamələri və öhdəlikləri",
-  "Audit və maliyyə məsləhətləri",
-];
-
 export default function NavMenu({ services }) {
   const [open, setOpen] = useState(null);
 
@@ -15,7 +9,6 @@ export default function NavMenu({ services }) {
     const onKeyDown = (e) => {
       if (e.key === "Escape") setOpen(null);
     };
-
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
@@ -38,13 +31,13 @@ export default function NavMenu({ services }) {
         {open === "home" && (
           <div className="nav-popup" role="dialog" aria-label="Ana səhifə">
             <span className="nav-popup-kicker">Maliyyəci.az MMC</span>
-            <h3>Maliyyə yükünü bizə həvalə edin.</h3>
+            <h3>Vergidə düzgün seçim, biznesdə etibarlı gələcək.</h3>
             <p>
-              Mühasibatlıq, vergi və audit xidmətləri ilə biznesinizin maliyyə
-              proseslərini sistemli şəkildə idarə edirik.
+              2023-cü ildə İlkin Kazımov tərəfindən təsis edilmiş Maliyyəçi.az MMC
+              vergi və mühasibatlıq sahəsində peşəkar xidmətlər göstərir.
             </p>
             <a className="nav-popup-link" href="#contact">
-              Müraciət et <span aria-hidden="true">›</span>
+              Müraciət et <span aria-hidden="true">→</span>
             </a>
           </div>
         )}
@@ -69,29 +62,8 @@ export default function NavMenu({ services }) {
               ))}
             </ul>
             <a className="nav-popup-link" href="#services">
-              Bütün xidmətlər <span aria-hidden="true">›</span>
+              Bütün xidmətlər <span aria-hidden="true">→</span>
             </a>
-          </div>
-        )}
-      </div>
-
-      <div className="nav-item" {...itemProps("about")}>
-        <a href="#about" className={open === "about" ? "is-active" : ""}>
-          Haqqımızda
-        </a>
-        {open === "about" && (
-          <div className="nav-popup" role="dialog" aria-label="Haqqımızda">
-            <span className="nav-popup-kicker">Haqqımızda</span>
-            <h3>Siz biznesinizə fokuslanın.</h3>
-            <p>
-              Maliyyəci.az MMC şirkətlərin mühasibatlıq, vergi və audit
-              ehtiyacları üzrə xidmət göstərir.
-            </p>
-            <ul className="nav-popup-checks">
-              {aboutChecks.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
           </div>
         )}
       </div>
@@ -113,7 +85,7 @@ export default function NavMenu({ services }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp ilə yazın <span aria-hidden="true">›</span>
+              WhatsApp ilə yazın <span aria-hidden="true">→</span>
             </a>
             <div className="nav-popup-socials">
               <a
