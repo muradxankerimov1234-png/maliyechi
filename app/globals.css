@@ -587,13 +587,80 @@ html.js .service-card.is-visible:hover {
   min-height: 196px;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   transition: 0.2s;
+}
+
+/* Water / dark fill on the hovered card only */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(214, 178, 126, 0.8) 0px,
+      rgba(214, 178, 126, 0.8) 2px,
+      transparent 2px
+    ),
+    linear-gradient(180deg, #3b2025 0%, #1c1113 55%, #0b0708 100%);
+  box-shadow:
+    inset 0 5px 20px rgba(214, 178, 126, 0.16),
+    0 -6px 22px rgba(182, 141, 91, 0.18);
+  transform: translateY(101%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.card:hover::before,
+.card:focus-within::before {
+  transform: translateY(0);
+}
+
+.card:hover h3,
+.card:focus-within h3,
+.card:hover .rich-text strong,
+.card:focus-within .rich-text strong {
+  color: #fff;
+}
+
+.card:hover p,
+.card:focus-within p {
+  color: #e7d8d3;
+}
+
+.card:hover .icon,
+.card:focus-within .icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e6c48f;
+}
+
+.card:hover .card-more-hint,
+.card:focus-within .card-more-hint {
+  color: #e6c48f;
+}
+
+.card:hover .card-more-arrow,
+.card:focus-within .card-more-arrow {
+  border-color: rgba(230, 196, 143, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  color: #e6c48f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before {
+    transition: none;
+  }
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 15px 35px rgba(90, 25, 25, 0.08);
-  border-color: #d5c0ba;
+  box-shadow: 0 15px 35px rgba(90, 25, 25, 0.18);
+  border-color: #3b2025;
 }
 
 .icon {
@@ -1168,6 +1235,87 @@ html.js .service-card.is-visible:hover {
   border-top: 2px solid #c2a099;
   background: #fff;
   border-radius: 0 0 12px 12px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Colorful water fill on the hovered step only */
+.step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.6) 0px,
+      rgba(255, 255, 255, 0.6) 2px,
+      transparent 2px
+    ),
+    linear-gradient(160deg, #7a2431 0%, #b8493a 50%, #e0a24a 100%);
+  box-shadow:
+    inset 0 6px 24px rgba(255, 255, 255, 0.2),
+    0 -6px 22px rgba(224, 162, 74, 0.22);
+  transform: translateY(101%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.step:nth-child(2)::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.6) 0px,
+      rgba(255, 255, 255, 0.6) 2px,
+      transparent 2px
+    ),
+    linear-gradient(160deg, #b8493a 0%, #e0a24a 52%, #d8bf5e 100%);
+}
+
+.step:nth-child(3)::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.6) 0px,
+      rgba(255, 255, 255, 0.6) 2px,
+      transparent 2px
+    ),
+    linear-gradient(160deg, #c98b32 0%, #7fa65a 50%, #2f8a80 100%);
+}
+
+.step:hover::before,
+.step:focus-within::before {
+  transform: translateY(0);
+}
+
+.step:hover,
+.step:focus-within {
+  border-color: #b8493a;
+  box-shadow: 0 16px 34px rgba(122, 36, 49, 0.18);
+}
+
+.step:hover b,
+.step:focus-within b {
+  color: #fff2d5;
+}
+
+.step:hover h3,
+.step:focus-within h3 {
+  color: #fff;
+}
+
+.step:hover p,
+.step:focus-within p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step::before {
+    transition: none;
+  }
 }
 
 .step b {
