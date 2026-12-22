@@ -1,7 +1,7 @@
 export const serviceDetails = [
   {
     icon: "▤",
-    title: "Mühasibatlıq xidmətləri",
+    title: "Mühasibatlıq xidməti",
     content: `**Göstərdiyimiz xidmətlər:**
 
 - Mühasibat uçotunun qurulması və gündəlik aparılması.
@@ -23,59 +23,8 @@ Məqsədimiz sahibkarların mühasibatlıq və sənədləşmə işlərinə sərf
   },
   {
     icon: "₼",
-    title: "Vergi bəyannamələri",
-    content: `Fiziki və hüquqi şəxslər üçün vergi bəyannamələrinin düzgün hazırlanması, yoxlanılması və qanunvericiliyin tələblərinə uyğun şəkildə müvafiq dövlət orqanlarına təqdim olunması xidmətlərini həyata keçiririk.
-
-Vergi öhdəliklərinin düzgün müəyyənləşdirilməsi, hesabatların vaxtında təqdim edilməsi və mümkün uyğunsuzluqların qarşısının alınması istiqamətində peşəkar dəstək göstəririk.
-
-**Göstərdiyimiz xidmətlər:**
-
-- Sadələşdirilmiş vergi bəyannamələrinin hazırlanması və təqdim edilməsi.
-- Mənfəət və gəlir vergisi bəyannamələrinin hazırlanması.
-- ƏDV bəyannamələrinin hazırlanması və yoxlanılması.
-- Ödəmə mənbəyində tutulan vergi üzrə hesabatların hazırlanması.
-- Məcburi dövlət sosial sığorta və işsizlikdən sığorta hesabatlarının hazırlanması.
-- Vergi hesabatlarının yoxlanılması və səhvlərin müəyyən edilməsi.
-- Əvvəlki dövrlər üzrə bəyannamələrin dəqiqləşdirilməsi.
-- Vergi borclarının və öhdəliklərinin yoxlanılması.
-- Vergi hesabatlarının elektron qaydada təqdim olunması.
-- Vergi məsələləri ilə bağlı məsləhət və konsultasiya xidmətləri.
-
-**Biz nə təklif edirik?**
-
-Vergi hesabatlarınızın düzgün və vaxtında hazırlanmasını təmin edir, fəaliyyət növünüzə və vergi rejiminizə uyğun hesabatların tərtibində sizə kömək edirik. Sənədlərin yoxlanılması, vergi öhdəliklərinin hesablanması və hesabatların təqdim edilməsi prosesini sizin üçün daha rahat və sistemli hala gətiririk.
-
-Məqsədimiz vergi öhdəliklərinizi düzgün idarə etməyinizə, vaxt itkisini azaltmağınıza və maliyyə intizamınızı qorumağınıza dəstək olmaqdır.`,
-  },
-  {
-    icon: "%",
-    title: "Dividend vergisi",
-    content: `Şirkət və müəssisələrin təsisçilərinə və səhmdarlarına dividend ödənişləri zamanı yaranan vergi öhdəliklərinin düzgün hesablanması, müvafiq sənədlərin hazırlanması və ödəniş prosesinin qanunvericiliyə uyğun həyata keçirilməsi istiqamətində mühasibatlıq dəstəyi göstəririk.
-
-Dividend bölgüsü zamanı vergi tələblərinin nəzərə alınması, hesablamaların düzgün aparılması və müvafiq hesabatların hazırlanmasını təmin edirik.
-
-**Göstərdiyimiz xidmətlər:**
-
-- Dividend ödənişləri üzrə vergi öhdəliklərinin müəyyən edilməsi.
-- Dividend məbləğinə uyğun vergi hesablamalarının aparılması.
-- Təsisçilər və səhmdarlar arasında dividend bölgüsünün sənədləşdirilməsi.
-- Dividend ödənişləri ilə bağlı qərar və protokolların hazırlanmasına dəstək.
-- Dividend vergisinin hesablanması və ödəniş məbləğinin müəyyənləşdirilməsi.
-- Dividend ödənişləri üzrə müvafiq vergi bəyannamələrinin hazırlanması.
-- Verginin qanunvericilikdə nəzərdə tutulmuş qaydada bəyan edilməsi və ödənilməsinə dəstək.
-- Əvvəlki dövrlər üzrə dividend əməliyyatlarının yoxlanılması.
-- Dividend vergisi ilə bağlı məsləhət və konsultasiya xidmətləri.
-
-**Biz nə təklif edirik?**
-
-Dividend ödənişlərinin planlaşdırılmasından başlayaraq vergi hesablamalarının aparılması və sənədləşmə prosesinin tamamlanmasına qədər sizə dəstək göstəririk. Şirkətinizin hüquqi statusunu, fəaliyyət xüsusiyyətlərini və tətbiq olunan vergi rejimini nəzərə alaraq dividend əməliyyatlarının düzgün rəsmiləşdirilməsinə kömək edirik.
-
-Məqsədimiz dividend ödənişləri zamanı yaranan vergi öhdəliklərinin düzgün idarə olunmasını, sənədləşmə prosesinin şəffaf aparılmasını və qanunvericiliyin tələblərinə riayət edilməsini təmin etməkdir.`,
-  },
-  {
-    icon: "◈",
-    title: "Vergi öhdəlikləri",
-    content: `Fiziki və hüquqi şəxslərin vergi öhdəliklərinin düzgün müəyyənləşdirilməsi, hesablanması və vaxtında yerinə yetirilməsi istiqamətində kompleks xidmətlər təqdim edirik. Fəaliyyətinizin xüsusiyyətlərinə və tətbiq olunan vergi rejiminə uyğun olaraq vergi uçotunun aparılmasına, ödənişlərin hesablanmasına və vergi məsələlərinin həllinə dəstək göstəririk.
+    title: "Vergi xidməti",
+    content: `Fiziki və hüquqi şəxslərin vergi öhdəliklərinin düzgün müəyyənləşdirilməsi, hesablanması, bəyannamələrin hazırlanması və vaxtında yerinə yetirilməsi istiqamətində kompleks xidmətlər təqdim edirik. Fəaliyyətinizin xüsusiyyətlərinə və tətbiq olunan vergi rejiminə uyğun olaraq vergi uçotunun aparılmasına, ödənişlərin hesablanmasına və vergi məsələlərinin həllinə dəstək göstəririk.
 
 **Göstərdiyimiz xidmətlər:**
 
@@ -91,15 +40,115 @@ Məqsədimiz dividend ödənişləri zamanı yaranan vergi öhdəliklərinin dü
 - Vergi risklərinin və mümkün uyğunsuzluqların müəyyən edilməsi.
 - Vergi məsələləri üzrə məsləhət və konsultasiya xidmətləri.
 
+### Vergi bəyannamələri
+- Sadələşdirilmiş vergi bəyannamələrinin hazırlanması və təqdim edilməsi.
+- Mənfəət və gəlir vergisi bəyannamələrinin hazırlanması.
+- ƏDV bəyannamələrinin hazırlanması və yoxlanılması.
+- Ödəmə mənbəyində tutulan vergi üzrə hesabatların hazırlanması.
+- Məcburi dövlət sosial sığorta və işsizlikdən sığorta hesabatlarının hazırlanması.
+- Vergi hesabatlarının yoxlanılması və səhvlərin müəyyən edilməsi.
+- Əvvəlki dövrlər üzrə bəyannamələrin dəqiqləşdirilməsi.
+- Vergi hesabatlarının elektron qaydada təqdim olunması.
+
+### Dividend vergisi
+- Dividend ödənişləri üzrə vergi öhdəliklərinin müəyyən edilməsi.
+- Dividend məbləğinə uyğun vergi hesablamalarının aparılması.
+- Təsisçilər və səhmdarlar arasında dividend bölgüsünün sənədləşdirilməsi.
+- Dividend ödənişləri ilə bağlı qərar və protokolların hazırlanmasına dəstək.
+- Dividend vergisinin hesablanması və ödəniş məbləğinin müəyyənləşdirilməsi.
+- Dividend ödənişləri üzrə müvafiq vergi bəyannamələrinin hazırlanması.
+- Verginin qanunvericilikdə nəzərdə tutulmuş qaydada bəyan edilməsi və ödənilməsinə dəstək.
+- Əvvəlki dövrlər üzrə dividend əməliyyatlarının yoxlanılması.
+
 **Biz nə təklif edirik?**
 
-Vergi öhdəliklərinizin müəyyənləşdirilməsi, hesablanması və idarə olunması prosesində sizə dəstək oluruq. Mövcud vergi vəziyyətinizi təhlil edir, yaranmış problemlərin həlli üçün uyğun yanaşma müəyyənləşdirir və müvafiq sənədləşmə işlərini həyata keçiririk.
+Vergi öhdəliklərinizin müəyyənləşdirilməsi, hesablanması, bəyannamələrin hazırlanması və idarə olunması prosesində sizə dəstək oluruq. Mövcud vergi vəziyyətinizi təhlil edir, yaranmış problemlərin həlli üçün uyğun yanaşma müəyyənləşdirir və müvafiq sənədləşmə işlərini həyata keçiririk.
 
 Məqsədimiz vergi öhdəliklərinizin düzgün və vaxtında yerinə yetirilməsinə kömək etmək, əlavə maliyyə risklərinin qarşısını almaq və biznesinizin vergi uçotunu sistemli şəkildə təşkil etməkdir.`,
   },
   {
+    icon: "◫",
+    title: "Maliyyə xidməti",
+    content: `Müəssisə və sahibkarların maliyyə fəaliyyətinin daha səmərəli təşkili, gəlir və xərclərin düzgün idarə olunması, maliyyə risklərinin qiymətləndirilməsi və biznes qərarlarının daha düzgün verilməsi istiqamətində peşəkar məsləhət xidmətləri təqdim edirik.
+
+Biznesinizin mövcud maliyyə vəziyyətini təhlil edir, fəaliyyətinizin xüsusiyyətlərinə uyğun həll yolları təklif edir və maliyyə proseslərinin təkmilləşdirilməsinə dəstək göstəririk.
+
+**Göstərdiyimiz xidmətlər:**
+
+- Müəssisənin maliyyə vəziyyətinin təhlili və qiymətləndirilməsi.
+- Gəlir və xərclərin optimallaşdırılması üzrə məsləhətlər.
+- Aylıq və illik maliyyə planlarının hazırlanması.
+- Büdcənin tərtib edilməsi və büdcəyə nəzarət.
+- Pul vəsaitlərinin hərəkətinin (Cash Flow) təhlili.
+- Biznes xərclərinin idarə olunması və optimallaşdırılması.
+- Mənfəətlilik və rentabellik göstəricilərinin hesablanması.
+- Maliyyə risklərinin müəyyən edilməsi və qiymətləndirilməsi.
+- İnvestisiya və biznes layihələrinin maliyyə baxımından təhlili.
+- Biznesin genişləndirilməsi və inkişafı üçün maliyyə tövsiyələri.
+- Maliyyə hesabatlarının təhlili və nəticələrin izahı.
+- Sahibkarlar üçün maliyyə və idarəetmə üzrə konsultasiya xidmətləri.
+
+**Biz nə təklif edirik?**
+
+Biznesinizin maliyyə göstəricilərini təhlil edərək mövcud vəziyyəti daha aydın görməyinizə və düzgün qərarlar qəbul etmənizə dəstək oluruq. Gəlir və xərclərin idarə olunması, büdcə planlaması və maliyyə risklərinin azaldılması üzrə konkret tövsiyələr təqdim edirik.
+
+Məqsədimiz maliyyə resurslarınızdan səmərəli istifadəni təmin etmək, maliyyə sabitliyinizi gücləndirmək və biznesinizin davamlı inkişafına dəstək olmaqdır.`,
+  },
+  {
+    icon: "▣",
+    title: "İdxal və gömrük xidməti",
+    content: `İdxal və ixrac əməliyyatları həyata keçirən müəssisələr üçün gömrük sənədləşməsi və rəsmiləşdirmə prosesləri xüsusi əhəmiyyət daşıyır. Gömrük qanunvericiliyinin tələblərinə uyğun olmayan sənədləşmə, yanlış hesablanmış rüsumlar və gecikdirilmiş prosedurlar biznes üçün əlavə xərclərə və dayanmalara səbəb ola bilər.
+
+**Maliyyəçi.az** olaraq idxal və ixrac əməliyyatlarının gömrük baxımından düzgün rəsmiləşdirilməsi, sənədləşmənin qanunvericiliyə uyğun hazırlanması və yaranan məsələlərin operativ həlli istiqamətində peşəkar dəstək göstəririk.
+
+**Göstərdiyimiz xidmətlər:**
+
+- İdxal və ixrac əməliyyatları üzrə məsləhət xidmətləri.
+- Gömrük sənədlərinin hazırlanması və yoxlanılması.
+- Gömrük bəyannamələrinin tərtib edilməsinə dəstək.
+- Gömrük rüsumları, ƏDV və digər ödənişlərin hesablanması üzrə məsləhətlər.
+- Malların gömrük rəsmiləşdirilməsi prosesinin təşkili.
+- Gömrük prosedurları ilə bağlı sənədləşmə məsələlərinin həlli.
+- Mal və nəqliyyat sənədlərinin (qaimə-faktura, beynəlxalq yük qaiməsi və s.) uyğunluğunun yoxlanılması.
+- Gömrük dəyərinin müəyyənləşdirilməsi üzrə dəstək.
+- Gömrük orqanlarından daxil olan sorğu və bildirişlərin cavablandırılması.
+- Gömrük ödənişləri üzrə borc və artıq ödənişlərin yoxlanılması.
+
+**Biz nə təklif edirik?**
+
+İdxal və ixrac əməliyyatlarınızın sənədləşməsini qanunvericiliyin tələblərinə uyğun hazırlayır, gömrük rəsmiləşdirilməsi prosesini sistemli şəkildə təşkil edir və yaranan suallara operativ cavab veririk. Biznesinizin fəaliyyət sahəsini və mal nomenklaturasını nəzərə alaraq sizə uyğun proseduru müəyyənləşdiririk.
+
+Məqsədimiz gömrük proseslərində gecikmələrin və əlavə xərclərin qarşısını almaq, əməliyyatlarınızın şəffaf və qanunvericiliyə uyğun həyata keçirilməsini təmin etməkdir.`,
+  },
+  {
+    icon: "◈",
+    title: "Tender və ya Satınalma xidməti",
+    content: `Dövlət və özəl sektorda keçirilən tenderlər və satınalma prosedurları ciddi sənədləşmə, düzgün qiymət hesablamaları və qanunvericiliyin tələblərinə uyğunluq tələb edir. Təklif sənədlərində yol verilən nöqsanlar və ya qiymət hesablamalarındakı səhvlər şirkətin tenderdə iştirakına mane ola bilər.
+
+**Maliyyəçi.az** olaraq tender və satınalma proseslərinin bütün mərhələlərində — sənədləşmədən qiymət təklifinin hazırlanmasına və müqavilənin rəsmiləşdirilməsinə qədər peşəkar dəstək göstəririk.
+
+**Göstərdiyimiz xidmətlər:**
+
+- Tender elanlarının təhlili və şirkətin iştirak imkanlarının qiymətləndirilməsi.
+- Tender sənədlərinin hazırlanması və yoxlanılması.
+- Qiymət təklifinin və tender zərfinin tərtib edilməsinə dəstək.
+- Tender tələblərinə uyğun maliyyə hesablamalarının aparılması.
+- Təchizatçı və podratçı seçimi üzrə satınalma prosedurlarının təşkili.
+- Satınalma müqavilələrinin hazırlanması və hüquqi yoxlanılması.
+- Tender və satınalma sənədlərinin elektron platformalarda yerləşdirilməsi.
+- Tender nəticələrinin təhlili və etiraz prosedurları üzrə dəstək.
+- Satınalma xərclərinin təhlili və optimallaşdırılması üzrə tövsiyələr.
+- Tender və satınalma prosesləri üzrə məsləhət və konsultasiya xidmətləri.
+
+**Biz nə təklif edirik?**
+
+Tender və satınalma proseslərinizi əvvəlcədən planlaşdırır, sənədləşməni qanunvericiliyin tələblərinə uyğun hazırlayır və təklifinizin rəqabətli olması üçün maliyyə hesablamalarını dəqiqləşdiririk. Prosesin hər mərhələsində sizə dəstək göstərir, mümkün riskləri vaxtında müəyyənləşdiririk.
+
+Məqsədimiz tender və satınalma proseslərində şəffaflığı təmin etmək, sənədləşmə səhvlərindən yaranan itkilərin qarşısını almaq və şirkətinizin layihələrdə uğurla iştirakına dəstək olmaqdır.`,
+  },
+  {
     icon: "◎",
-    title: "Audit xidmətləri",
+    title: "Audit xidməti",
     content: `Müəssisə və təşkilatların maliyyə məlumatlarının, mühasibat uçotunun və ilkin sənədlərinin yoxlanılması, maliyyə əməliyyatlarının təhlili və mövcud uyğunsuzluqların müəyyən edilməsi üzrə audit xidmətləri təqdim edirik.
 
 Audit prosesi vasitəsilə müəssisənin maliyyə vəziyyətini qiymətləndirir, mühasibat uçotunun düzgün aparılmasını yoxlayır və maliyyə hesabatlarının etibarlılığının müəyyən edilməsinə dəstək göstəririk.
@@ -123,31 +172,5 @@ Audit prosesi vasitəsilə müəssisənin maliyyə vəziyyətini qiymətləndiri
 Müəssisənizin maliyyə və mühasibatlıq fəaliyyətini ətraflı araşdırır, sənədlərdə və hesabatlarda mövcud ola biləcək səhvləri və uyğunsuzluqları müəyyən edirik. Yoxlamanın nəticələrinə əsasən maliyyə proseslərinin təkmilləşdirilməsi, uçot sisteminin düzgün qurulması və risklərin azaldılması üçün tövsiyələr təqdim edirik.
 
 Məqsədimiz müəssisənizin maliyyə fəaliyyətində şəffaflığı artırmaq, hesabatlılığın düzgünlüyünü qiymətləndirmək və etibarlı maliyyə idarəçiliyinə dəstək olmaqdır.`,
-  },
-  {
-    icon: "◫",
-    title: "Maliyyə məsləhətləri",
-    content: `Müəssisə və sahibkarların maliyyə fəaliyyətinin daha səmərəli təşkili, gəlir və xərclərin düzgün idarə olunması, maliyyə risklərinin qiymətləndirilməsi və biznes qərarlarının daha düzgün verilməsi istiqamətində peşəkar məsləhət xidmətləri təqdim edirik.
-
-Biznesinizin mövcud maliyyə vəziyyətini təhlil edir, fəaliyyətinizin xüsusiyyətlərinə uyğun həll yolları təklif edir və maliyyə proseslərinin təkmilləşdirilməsinə dəstək göstəririk.
-
-**Göstərdiyimiz xidmətlər:**
-
-- Müəssisənin maliyyə vəziyyətinin təhlili və qiymətləndirilməsi.
-- Gəlir və xərclərin optimallaşdırılması üzrə məsləhətlər.
-- Aylıq və illik maliyyə planlarının hazırlanması.
-- Büdcənin tərtib edilməsi və büdcəyə nəzarət.
-- Pul vəsaitlərinin hərəkətinin (Cash Flow) təhlili.
-- Biznes xərclərinin idarə olunması və optimallaşdırılması.
-- Mənfəətlilik və rentabellik göstəricilərinin hesablanması.
-- Maliyyə risklərinin müəyyən edilməsi və qiymətləndirilməsi.
-- İnvestisiya və biznes layihələrinin maliyyə baxımından təhlili.
-- Biznesin genişləndirilməsi və inkişafı üçün maliyyə tövsiyələri.
-- Maliyyə hesabatlarının təhlili və nəticələrin izahı.
-- Sahibkarlar üçün maliyyə və idarəetmə üzrə konsultasiya xidmətləri.
-
-**Biz nə təklif edirik?**
-
-Biznesinizin maliyyə göstəricilərini təhlil edərək mövcud vəziyyəti daha aydın görməyinizə və düzgün göstər.`,
   },
 ];

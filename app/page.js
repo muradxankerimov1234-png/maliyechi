@@ -2,6 +2,7 @@ import Image from "next/image";
 import FooterYear from "./components/FooterYear";
 import ServiceCards from "./components/ServiceCards";
 import ServiceDetails from "./components/ServiceDetails";
+import ServicePackages from "./components/ServicePackages";
 import ScrollEffects from "./components/ScrollEffects";
 import NavMenu from "./components/NavMenu";
 import {
@@ -10,6 +11,7 @@ import {
   InstagramIcon,
 } from "./components/ContactIcons";
 import RichText from "./components/RichText";
+import Recommendations from "./components/Recommendations";
 import { services, aboutContent } from "./data/serviceContent";
 
 
@@ -73,25 +75,36 @@ export default function Home() {
       <main>
         <section className="hero hero-about" id="home">
           <div className="wrap about-grid">
-            <div className="about-panel" data-reveal>
-              <div className="about-panel-content">
-                <span className="eyebrow">Maliyyə dünyasının aydın yolu</span>
-                <div className="big" data-count-to={100} data-count-suffix="+">100+</div>
-                <p>
-                  Şirkətin etibarlı vergi və mühasibatlıq tərəfdaşı olmağı hədəfləyən
-                  peşəkar xidmət yanaşması.
-                </p>
+            <div className="about-left">
+              <div className="about-panel" data-reveal>
+                <div className="about-panel-content">
+                  <span className="eyebrow">Maliyyə dünyasının aydın yolu</span>
+                  <div className="big" data-count-to={100} data-count-suffix="+">100+</div>
+                  <p>
+                    Şirkətin etibarlı vergi və mühasibatlıq tərəfdaşı olmağı hədəfləyən
+                    peşəkar xidmət yanaşması.
+                  </p>
+                </div>
+                <Image
+                  src="/assets/finance-insight.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={210}
+                  height={210}
+                  className="about-panel-art"
+                  unoptimized
+                />
+                <strong>Maliyyəci.az MMC</strong>
               </div>
-              <Image
-                src="/assets/finance-insight.svg"
-                alt=""
-                aria-hidden="true"
-                width={210}
-                height={210}
-                className="about-panel-art"
-                unoptimized
-              />
-              <strong>Maliyyəci.az MMC</strong>
+              <div className="about-logo-card" data-reveal>
+                <Image
+                  src="/assets/brand/hero-bg-logo.jpg"
+                  alt="Maliyyəci.az MMC loqosu"
+                  width={1280}
+                  height={896}
+                  unoptimized
+                />
+              </div>
             </div>
             <div className="about-copy" data-reveal>
               <span className="kicker">Ana səhifə / Haqqımızda</span>
@@ -115,7 +128,76 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="trust">
+        <section className="process">
+          <div className="wrap">
+            <div className="section-head" data-reveal>
+              <span className="kicker">Əməkdaşlıq prosesi</span>
+              <h2>Bizimlə əməkdaşlıq necə başlayır?</h2>
+              <p>Müraciətdən nəticəyədək sadə və şəffaf yol.</p>
+            </div>
+            <div className="steps steps-5">
+              {steps.map((step, index) => (
+                <div
+                  className="step"
+                  key={step.label}
+                  data-reveal
+                  style={{ transitionDelay: `${index * 90}ms` }}
+                >
+                  <b>
+                    <span
+                      data-count-to={step.number}
+                      data-count-prefix="0"
+                      data-count-duration={900 + index * 200}
+                    >
+                      0{step.number}
+                    </span>{" "}
+                    / {step.label}
+                  </b>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className="process-slogan" data-reveal>
+              <strong>Maliyyəçi.az – Vergi yükünüzü azaldın, qazancınızı qoruyun!</strong>
+            </p>
+          </div>
+        </section>
+
+        
+        <div className="partners-marquee" aria-label="Dövlət qurumları">
+          <div className="wrap">
+            <p className="partners-kicker">Dövlət qurumları və rəsmi portallar</p>
+          </div>
+          <div className="partners-track">
+            <div className="partners-group">
+                <a className="partner-logo" key={`Dövlət Vergi Xidməti`} href="https://www.taxes.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Dövlət Vergi Xidməti" title="Dövlət Vergi Xidməti"><img src="/assets/logos/dovlet-vergi-xidmeti.png" alt="Dövlət Vergi Xidməti" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`İqtisadiyyat Nazirliyi`} href="https://economy.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="İqtisadiyyat Nazirliyi" title="İqtisadiyyat Nazirliyi"><img src="/assets/logos/iqtisadiyyat-nazirliyi.png" alt="İqtisadiyyat Nazirliyi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`Dövlət Gömrük Komitəsi`} href="https://customs.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Dövlət Gömrük Komitəsi" title="Dövlət Gömrük Komitəsi"><img src="/assets/logos/dovlet-gomruk-komitesi.png" alt="Dövlət Gömrük Komitəsi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`Dövlət Statistika Komitəsi`} href="https://www.stat.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Dövlət Statistika Komitəsi" title="Dövlət Statistika Komitəsi"><img src="/assets/logos/azstat.png" alt="Dövlət Statistika Komitəsi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi`} href="https://sosial.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi" title="Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi"><img src="/assets/logos/emek-ve-ehalinin-sosial-mudafiesi.png" alt="Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`Dövlət Xəzinədarlığı Agentliyi`} href="https://dxa.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Dövlət Xəzinədarlığı Agentliyi" title="Dövlət Xəzinədarlığı Agentliyi"><img src="/assets/logos/dovlet-xezinesi.png" alt="Dövlət Xəzinədarlığı Agentliyi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`Elektron Hökumət`} href="https://www.e-gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Elektron Hökumət" title="Elektron Hökumət"><img src="/assets/logos/ehok.png" alt="Elektron Hökumət" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`ASAN İmza`} href="https://asanimza.az/" target="_blank" rel="noopener noreferrer" aria-label="ASAN İmza" title="ASAN İmza"><img src="/assets/logos/asan-imza.png" alt="ASAN İmza" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`e-taxes.gov.az`} href="https://e-taxes.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="e-taxes.gov.az" title="e-taxes.gov.az"><img src="/assets/logos/e-taxes.png" alt="e-taxes.gov.az" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`Azərbaycan Respublikası Ticarət Palatası`} href="https://chamber.az/" target="_blank" rel="noopener noreferrer" aria-label="Azərbaycan Respublikası Ticarət Palatası" title="Azərbaycan Respublikası Ticarət Palatası"><img src="/assets/logos/ticaret-palatasi.png" alt="Azərbaycan Respublikası Ticarət Palatası" loading="lazy" decoding="async" /></a>
+            </div>
+            <div className="partners-group" aria-hidden="true">
+                <a className="partner-logo" key={`dup-Dövlət Vergi Xidməti`} href="https://www.taxes.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Dövlət Vergi Xidməti" title="Dövlət Vergi Xidməti" tabIndex={-1}><img src="/assets/logos/dovlet-vergi-xidmeti.png" alt="Dövlət Vergi Xidməti" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`dup-İqtisadiyyat Nazirliyi`} href="https://economy.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="İqtisadiyyat Nazirliyi" title="İqtisadiyyat Nazirliyi" tabIndex={-1}><img src="/assets/logos/iqtisadiyyat-nazirliyi.png" alt="İqtisadiyyat Nazirliyi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`dup-Dövlət Gömrük Komitəsi`} href="https://customs.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Dövlət Gömrük Komitəsi" title="Dövlət Gömrük Komitəsi" tabIndex={-1}><img src="/assets/logos/dovlet-gomruk-komitesi.png" alt="Dövlət Gömrük Komitəsi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`dup-Dövlət Statistika Komitəsi`} href="https://www.stat.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Dövlət Statistika Komitəsi" title="Dövlət Statistika Komitəsi" tabIndex={-1}><img src="/assets/logos/azstat.png" alt="Dövlət Statistika Komitəsi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`dup-Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi`} href="https://sosial.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi" title="Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi" tabIndex={-1}><img src="/assets/logos/emek-ve-ehalinin-sosial-mudafiesi.png" alt="Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`dup-Dövlət Xəzinədarlığı Agentliyi`} href="https://dxa.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Dövlət Xəzinədarlığı Agentliyi" title="Dövlət Xəzinədarlığı Agentliyi" tabIndex={-1}><img src="/assets/logos/dovlet-xezinesi.png" alt="Dövlət Xəzinədarlığı Agentliyi" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`dup-Elektron Hökumət`} href="https://www.e-gov.az/" target="_blank" rel="noopener noreferrer" aria-label="Elektron Hökumət" title="Elektron Hökumət" tabIndex={-1}><img src="/assets/logos/ehok.png" alt="Elektron Hökumət" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`dup-ASAN İmza`} href="https://asanimza.az/" target="_blank" rel="noopener noreferrer" aria-label="ASAN İmza" title="ASAN İmza" tabIndex={-1}><img src="/assets/logos/asan-imza.png" alt="ASAN İmza" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`dup-e-taxes.gov.az`} href="https://e-taxes.gov.az/" target="_blank" rel="noopener noreferrer" aria-label="e-taxes.gov.az" title="e-taxes.gov.az" tabIndex={-1}><img src="/assets/logos/e-taxes.png" alt="e-taxes.gov.az" loading="lazy" decoding="async" /></a>
+                <a className="partner-logo" key={`dup-Azərbaycan Respublikası Ticarət Palatası`} href="https://chamber.az/" target="_blank" rel="noopener noreferrer" aria-label="Azərbaycan Respublikası Ticarət Palatası" title="Azərbaycan Respublikası Ticarət Palatası" tabIndex={-1}><img src="/assets/logos/ticaret-palatasi.png" alt="Azərbaycan Respublikası Ticarət Palatası" loading="lazy" decoding="async" /></a>
+            </div>
+          </div>
+        </div>
+
+<div className="trust">
           <div className="wrap trust-grid">
             <div className="trust-item" data-reveal>
               <div className="trust-num" data-count-to={100} data-count-suffix="+">100+</div>
@@ -153,6 +235,7 @@ export default function Home() {
             </div>
             <ServiceCards services={services} />
             <ServiceDetails />
+            <ServicePackages />
           </div>
         </section>
 
@@ -212,50 +295,14 @@ export default function Home() {
           </div>
         </div>
 
-                <section className="process">
-          <div className="wrap">
-            <div className="section-head" data-reveal>
-              <span className="kicker">Əməkdaşlıq prosesi</span>
-              <h2>Bizimlə əməkdaşlıq necə başlayır?</h2>
-              <p>Müraciətdən nəticəyədək sadə və şəffaf yol.</p>
-            </div>
-            <div className="steps steps-5">
-              {steps.map((step, index) => (
-                <div
-                  className="step"
-                  key={step.label}
-                  data-reveal
-                  style={{ transitionDelay: `${index * 90}ms` }}
-                >
-                  <b>
-                    <span
-                      data-count-to={step.number}
-                      data-count-prefix="0"
-                      data-count-duration={900 + index * 200}
-                    >
-                      0{step.number}
-                    </span>{" "}
-                    / {step.label}
-                  </b>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              ))}
-            </div>
-            <p className="process-slogan" data-reveal>
-              <strong>Maliyyəçi.az – Vergi yükünüzü azaldın, qazancınızı qoruyun!</strong>
-            </p>
-          </div>
-        </section>
-
-        <section className="cta">
+        <section className="cta" id="advantages">
           <div className="wrap cta-inner" data-reveal>
             <div className="cta-copy">
-              <span className="eyebrow">Maliyyəci.az MMC</span>
-              <h2>Bütün işi bizə həvalə edin. Sadəcə izləyin.</h2>
+              <span className="eyebrow">Bizimlə işləməyin üstünlükləri</span>
+              <h2>Bizimlə verginizi düzgün hesablayın, əlavə vergi yükündən uzaq olun!</h2>
               <p>
-                Mühasibatlıq və vergi işlərinizdə etibarlı tərəfdaş axtarırsınız?
-                Bizimlə əlaqə saxlayın.
+                Bir vergi səhvi illərlə qazandığınız pul vəsaitini riskə ata bilər.
+                Bütün növ vergi risklərindən qorumaq üçün bizimlə əlaqə saxlayın.
               </p>
               <a
                 className="btn"
@@ -277,6 +324,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Recommendations />
 
         <section id="contact">
           <div className="wrap contact-grid">
