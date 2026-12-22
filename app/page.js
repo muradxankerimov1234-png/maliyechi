@@ -12,6 +12,7 @@ import {
 } from "./components/ContactIcons";
 import RichText from "./components/RichText";
 import Recommendations from "./components/Recommendations";
+import IntroOverlay from "./components/IntroOverlay";
 import { services, aboutContent } from "./data/serviceContent";
 
 
@@ -53,6 +54,7 @@ const values = [
 export default function Home() {
   return (
     <>
+      <IntroOverlay />
       <ScrollEffects />
 
       <header className="site-header">
