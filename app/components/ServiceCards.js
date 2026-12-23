@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import RichText from "./RichText";
+import ServiceIcon from "./ServiceIcon";
 
 function ServiceCard({ service, onOpen, index }) {
   return (
@@ -21,7 +22,9 @@ function ServiceCard({ service, onOpen, index }) {
       aria-haspopup="dialog"
       aria-label={`${service.title} - ətraflı məlumat`}
     >
-      <div className="icon">{service.icon}</div>
+      <div className="icon">
+        {service.iconSvg ? <ServiceIcon name={service.iconSvg} /> : service.icon}
+      </div>
       <h3>{service.title}</h3>
       <div className="card-text">
         <RichText text={service.card} />
@@ -89,7 +92,9 @@ export default function ServiceCards({ services }) {
 
             <div className="service-modal-scroll">
               <div className="service-modal-head">
-                <div className="icon">{active.icon}</div>
+                <div className="icon">
+                  {active.iconSvg ? <ServiceIcon name={active.iconSvg} /> : active.icon}
+                </div>
                 <div>
                   <p className="service-modal-kicker">Xidmət haqqında</p>
                   <h3>{active.title}</h3>

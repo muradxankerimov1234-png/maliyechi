@@ -55,11 +55,11 @@ export default function Recommendations() {
     <section className="recommendations" id="recommendations">
       <div className="wrap">
         <div className="section-head" data-reveal>
-          <span className="kicker">Tövsiyyə məktubları</span>
-          <h2>Güvənimizi təsdiqləyən rəsmi tövsiyyələr</h2>
+          <span className="kicker">MÜŞTƏRİ RƏYLƏRİ</span>
+          <h2>Müştərilərimizin rəyləri</h2>
           <p>
-            Həmkarlarımızın və tərəfdaşlarımızın bizimlə iş təcrübəsi haqqında
-            yazılı rəyləri.
+            Bizimlə əməkdaşlıq edən müştərilərimizin məmnuniyyəti bizim üçün ən
+            böyük dəyərdir. Tərəfdaşlarımızın yazılı tövsiyyə məktubları.
           </p>
         </div>
 

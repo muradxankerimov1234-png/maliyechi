@@ -25,21 +25,29 @@ export default function IntroOverlay() {
     const t1 = window.setTimeout(() => setLeaving(true), 4200);
     const t2 = window.setTimeout(() => {
       setShow(false);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = "";
     }, 4900);
 
     const failsafe = window.setTimeout(() => {
       setShow(false);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = "";
     }, 6500);
 
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(failsafe);
-      document.body.style.overflow = prevOverflow;
+      // Restore scroll; never leave body locked.
+      document.body.style.overflow = prevOverflow === "hidden" ? "" : prevOverflow;
+      if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
     };
   }, []);
+
+  useEffect(() => {
+    if (!show) {
+      document.body.style.overflow = "";
+    }
+  }, [show]);
 
   if (!show) return null;
 
@@ -52,9 +60,9 @@ export default function IntroOverlay() {
           <svg viewBox="0 0 1200 500" preserveAspectRatio="none">
             <defs>
               <linearGradient id="introLineG" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#b68d5b" stopOpacity="0" />
-                <stop offset="50%" stopColor="#b68d5b" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#b68d5b" stopOpacity="0" />
+                <stop offset="0%" stopColor="#8b2635" stopOpacity="0" />
+                <stop offset="50%" stopColor="#8b2635" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#8b2635" stopOpacity="0" />
               </linearGradient>
             </defs>
             <g className="intro-chart-grid">
@@ -92,7 +100,7 @@ export default function IntroOverlay() {
 
         <div className="intro-brand">
           <div className="intro-brand-mark">
-            <span className="intro-brand-name">MALİYYƏÇİ.AZ</span>
+            <span className="intro-brand-name">MALIYYƏÇİ.AZ</span>
             <span className="intro-brand-line" aria-hidden="true" />
           </div>
           <p className="intro-brand-sub">Biznesiniz üçün etibarlı maliyyə həlləri.</p>
