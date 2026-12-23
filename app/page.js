@@ -66,6 +66,10 @@ export default function Home() {
       <ScrollEffects />
 
       <header className="site-header">
+        <div className="header-anim-bg" aria-hidden="true">
+          <span className="header-glow header-glow-a" />
+          <span className="header-glow header-glow-b" />
+        </div>
         <div className="wrap nav">
           <a className="brand" href="#home">
             <span className="brand-mark" aria-hidden="true">
