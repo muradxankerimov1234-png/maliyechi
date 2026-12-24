@@ -10,6 +10,11 @@ export const metadata = {
   title: "Maliyyəci.az MMC | Maliyyə dünyasının aydın yolu",
   description:
     "Maliyyəci.az MMC — mühasibatlıq, vergi və audit xidmətləri. Biznesinizin maliyyə işlərini peşəkarlara həvalə edin.",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/assets/brand-mark.png",
+  },
 };
 
 export const viewport = {

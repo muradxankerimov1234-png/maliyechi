@@ -73,7 +73,14 @@ export default function Home() {
         <div className="wrap nav">
           <a className="brand" href="#home">
             <span className="brand-mark" aria-hidden="true">
-              <ServiceIcon name="advisory" size={22} />
+              <Image
+                src="/assets/brand-mark.png"
+                alt=""
+                width={512}
+                height={512}
+                priority
+                unoptimized
+              />
             </span>
             <span className="brand-name">Maliyyə<span>çi.az</span></span>
           </a>
@@ -574,7 +581,14 @@ export default function Home() {
           <div className="footer-brand">
             <a className="brand footer-brand-mark" href="#home">
               <span className="brand-mark" aria-hidden="true">
-                <ServiceIcon name="advisory" size={22} />
+                <Image
+                  src="/assets/brand-mark.png"
+                  alt=""
+                  width={512}
+                  height={512}
+                  priority
+                  unoptimized
+                />
               </span>
               <span className="brand-name">Maliyyə<span>çi.az</span></span>
             </a>
