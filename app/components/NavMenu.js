@@ -5,6 +5,51 @@ import { useEffect, useState } from "react";
 export default function NavMenu({ services }) {
   const [open, setOpen] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document
+      .querySelector(".site-header")
+      ?.classList.toggle("is-scrolled", scrolled);
+  }, [scrolled]);
+
+  useEffect(() => {
+    const sections = [
+      ["home", "home"],
+      ["services", "services"],
+      ["about", "about"],
+      ["recommendations", "reviews"],
+      ["contact", "contact"],
+    ]
+      .map(([id, key]) => ({ el: document.getElementById(id), key }))
+      .filter((entry) => entry.el);
+
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) {
+          const match = sections.find((s) => s.el === visible.target);
+          if (match) setActiveSection(match.key);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.15, 0.3] }
+    );
+
+    sections.forEach((s) => observer.observe(s.el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -43,7 +88,7 @@ export default function NavMenu({ services }) {
         onMouseLeave={() => setOpen(null)}
       >
         <div className="nav-item" {...itemProps("home")}>
-          <a href="#home" className={open === "home" ? "is-active" : ""}>
+          <a href="#home" className={(open === "home" || activeSection === "home") ? "is-active" : ""}>
             Ana səhifə
           </a>
           {open === "home" && (
@@ -62,7 +107,7 @@ export default function NavMenu({ services }) {
         </div>
 
         <div className="nav-item" {...itemProps("services")}>
-          <a href="#services" className={open === "services" ? "is-active" : ""}>
+          <a href="#services" className={(open === "services" || activeSection === "services") ? "is-active" : ""}>
             Xidmətlər
           </a>
           {open === "services" && (
@@ -87,7 +132,7 @@ export default function NavMenu({ services }) {
         </div>
 
         <div className="nav-item" {...itemProps("about")}>
-          <a href="#about" className={open === "about" ? "is-active" : ""}>
+          <a href="#about" className={(open === "about" || activeSection === "about") ? "is-active" : ""}>
             Haqqımızda
           </a>
           {open === "about" && (
@@ -108,7 +153,7 @@ export default function NavMenu({ services }) {
         <div className="nav-item" {...itemProps("reviews")}>
           <a
             href="#recommendations"
-            className={open === "reviews" ? "is-active" : ""}
+            className={(open === "reviews" || activeSection === "reviews") ? "is-active" : ""}
           >
             Rəylər
           </a>
@@ -128,7 +173,7 @@ export default function NavMenu({ services }) {
         </div>
 
         <div className="nav-item nav-item-contact" {...itemProps("contact")}>
-          <a href="#contact" className={open === "contact" ? "is-active" : ""}>
+          <a href="#contact" className={(open === "contact" || activeSection === "contact") ? "is-active" : ""}>
             Əlaqə
           </a>
           {open === "contact" && (

@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google";
+import ButtonWaves from "./components/ButtonWaves";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,7 +32,10 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        <ButtonWaves />
+        {children}
+      </body>
     </html>
   );
 }

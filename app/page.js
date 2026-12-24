@@ -25,11 +25,11 @@ const stats = [
 ];
 
 const steps = [
-  { number: 1, label: "MÜRACİƏT", title: "Müraciət edin", text: "Biz sizi dinləyək!" },
-  { number: 2, label: "TƏHLİL", title: "Təhlil edək", text: "Vergi risklərinizi müəyyənləşdirək!" },
-  { number: 3, label: "HƏLL", title: "Həll təklif edək", text: "Sizə uyğun vergi strategiyası hazırlayaq!" },
-  { number: 4, label: "ƏMƏKDAŞLIQ", title: "Əməkdaşlığa başlayaq", text: "Rəsmi və şəffaf xidmət göstərək!" },
-  { number: 5, label: "NƏTİCƏ", title: "Biz idarə edək", text: "Siz biznesinizin inkişafına fokuslanın!" },
+  { number: 1, label: "MÜRACİƏT", title: "Müraciət edin", text: "Biz sizi dinləyək!", icon: "support" },
+  { number: 2, label: "TƏHLİL", title: "Təhlil edək", text: "Vergi risklərinizi müəyyənləşdirək!", icon: "audit" },
+  { number: 3, label: "HƏLL", title: "Həll təklif edək", text: "Sizə uyğun vergi strategiyası hazırlayaq!", icon: "advisory" },
+  { number: 4, label: "ƏMƏKDAŞLIQ", title: "Əməkdaşlığa başlayaq", text: "Rəsmi və şəffaf xidmət göstərək!", icon: "trust" },
+  { number: 5, label: "NƏTİCƏ", title: "Biz idarə edək", text: "Siz biznesinizin inkişafına fokuslanın!", icon: "experience" },
 ];
 
 const approaches = [
@@ -104,6 +104,34 @@ export default function Home() {
       <main>
         {/* HERO */}
         <section className="hero" id="home">
+          <div className="hero-graphics" aria-hidden="true">
+            <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="heroChartG" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#850E27" stopOpacity="0" />
+                  <stop offset="35%" stopColor="#C51F3A" stopOpacity="0.9" />
+                  <stop offset="75%" stopColor="#F52E4D" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#850E27" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <g className="hero-grid">
+                <line x1="0" y1="120" x2="1440" y2="120" />
+                <line x1="0" y1="240" x2="1440" y2="240" />
+                <line x1="0" y1="360" x2="1440" y2="360" />
+                <line x1="0" y1="480" x2="1440" y2="480" />
+                <line x1="0" y1="600" x2="1440" y2="600" />
+                <line x1="240" y1="0" x2="240" y2="720" />
+                <line x1="480" y1="0" x2="480" y2="720" />
+                <line x1="720" y1="0" x2="720" y2="720" />
+                <line x1="960" y1="0" x2="960" y2="720" />
+                <line x1="1200" y1="0" x2="1200" y2="720" />
+              </g>
+              <polyline className="hero-chart-line hero-chart-line-main" points="0,610 120,570 240,590 360,500 480,520 600,420 720,445 840,340 960,365 1080,260 1200,285 1320,175 1440,195" />
+              <polyline className="hero-chart-line hero-chart-line-sub" points="0,660 160,635 320,645 480,585 640,600 800,520 960,535 1120,455 1280,470 1440,395" />
+              <circle cx="1080" cy="260" r="5" fill="#F52E4D" />
+              <circle cx="1320" cy="175" r="6" fill="#C51F3A" />
+            </svg>
+          </div>
           <div className="wrap hero-inner">
             <div className="hero-copy">
               <span className="hero-eyebrow" data-reveal>
@@ -305,28 +333,34 @@ export default function Home() {
               <h2>Bizimlə əməkdaşlıq necə başlayır?</h2>
               <p>Müraciətdən nəticəyədək sadə və şəffaf yol.</p>
             </div>
-            <div className="steps steps-5">
-              {steps.map((step, index) => (
-                <div
-                  className="step"
-                  key={step.label}
-                  data-reveal
-                  style={{ transitionDelay: `${index * 90}ms` }}
-                >
-                  <b>
-                    <span
-                      data-count-to={step.number}
-                      data-count-prefix="0"
-                      data-count-duration={900 + index * 200}
-                    >
-                      0{step.number}
-                    </span>{" "}
-                    / {step.label}
-                  </b>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              ))}
+            <div className="steps-wrap">
+              <div className="steps-line" aria-hidden="true" />
+              <div className="steps steps-5">
+                {steps.map((step, index) => (
+                  <div
+                    className="step"
+                    key={step.label}
+                    data-reveal
+                    style={{ transitionDelay: `${index * 120}ms` }}
+                  >
+                    <span className="step-icon" aria-hidden="true">
+                      <ServiceIcon name={step.icon} size={22} />
+                    </span>
+                    <b>
+                      <span
+                        data-count-to={step.number}
+                        data-count-prefix="0"
+                        data-count-duration={900 + index * 200}
+                      >
+                        0{step.number}
+                      </span>{" "}
+                      / {step.label}
+                    </b>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                ))}
+              </div>
             </div>
             <p className="process-slogan" data-reveal>
               <strong>Maliyyəçi.az – Vergi yükünüzü azaldın, qazancınızı qoruyun!</strong>

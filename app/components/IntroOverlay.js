@@ -60,9 +60,9 @@ export default function IntroOverlay() {
           <svg viewBox="0 0 1200 500" preserveAspectRatio="none">
             <defs>
               <linearGradient id="introLineG" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#8b2635" stopOpacity="0" />
-                <stop offset="50%" stopColor="#8b2635" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#8b2635" stopOpacity="0" />
+                <stop offset="0%" stopColor="#850E27" stopOpacity="0" />
+                <stop offset="50%" stopColor="#F52E4D" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#850E27" stopOpacity="0" />
               </linearGradient>
             </defs>
             <g className="intro-chart-grid">
