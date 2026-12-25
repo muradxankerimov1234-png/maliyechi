@@ -14,6 +14,7 @@ import {
 import RichText from "./components/RichText";
 import Recommendations from "./components/Recommendations";
 import IntroOverlay from "./components/IntroOverlay";
+import FinanceBackdrop from "./components/FinanceBackdrop";
 import { services, aboutContent } from "./data/serviceContent";
 import { featuredServices, extraServices } from "./data/featuredServices";
 
@@ -242,6 +243,7 @@ export default function Home() {
 
         {/* ABOUT */}
         <section className="about" id="about">
+          <FinanceBackdrop variant="light" seed={2} className="fb-soft" />
           <div className="wrap">
             <div className="about-grid">
               <div className="about-left">
@@ -334,6 +336,7 @@ export default function Home() {
 
         {/* SERVICES */}
         <section className="services" id="services">
+          <FinanceBackdrop variant="light" seed={3} className="fb-soft" />
           <div className="wrap">
             <div className="section-head" data-reveal>
               <span className="kicker">XİDMƏTLƏRİMİZ</span>
@@ -361,6 +364,7 @@ export default function Home() {
 
         {/* STATS */}
         <section className="stats" aria-label="Statistika">
+          <FinanceBackdrop variant="dark" seed={4} showNumbers={false} className="fb-mid" />
           <div className="wrap stats-grid">
             {stats.map((item, index) => (
               <div
@@ -388,6 +392,7 @@ export default function Home() {
 
         {/* PROCESS */}
         <section className="process">
+          <FinanceBackdrop variant="light" seed={5} className="fb-soft" />
           <div className="wrap">
             <div className="section-head" data-reveal>
               <span className="kicker">Əməkdaşlıq prosesi</span>
@@ -431,6 +436,7 @@ export default function Home() {
 
         {/* STATE LOGOS */}
         <div className="partners-marquee" aria-label="Dövlət qurumları">
+          <FinanceBackdrop variant="light" seed={6} showChart={false} className="fb-whisper" />
           <div className="wrap">
             <p className="partners-kicker">Dövlət qurumları və rəsmi portallar</p>
           </div>
@@ -463,6 +469,7 @@ export default function Home() {
         </div>
 
         <div className="trust">
+          <FinanceBackdrop variant="light" seed={13} showChart={false} className="fb-whisper" />
           <div className="wrap trust-grid">
             <div className="trust-item" data-reveal>
               <div className="trust-num" data-count-to={100} data-count-suffix="+">100+</div>
@@ -489,6 +496,7 @@ export default function Home() {
 
         {/* APPROACH */}
         <section className="approach" id="approach">
+          <FinanceBackdrop variant="light" seed={7} className="fb-soft" />
           <div className="wrap">
             <div className="section-head" data-reveal>
               <span className="kicker">Yanaşımız</span>
@@ -524,6 +532,7 @@ export default function Home() {
         </section>
 
         <div className="values-marquee" aria-label="Dəyərlərimiz">
+          <FinanceBackdrop variant="dark" seed={8} showChart={false} className="fb-mid" />
           <div className="values-marquee-track">
             {[0, 1].map((group) => (
               <div
@@ -545,6 +554,7 @@ export default function Home() {
         </div>
 
         <section className="cta" id="advantages">
+          <FinanceBackdrop variant="dark" seed={9} className="fb-mid" />
           <div className="wrap cta-inner" data-reveal>
             <div className="cta-copy">
               <span className="eyebrow">Bizimlə işləməyin üstünlükləri</span>
@@ -577,6 +587,7 @@ export default function Home() {
         <Recommendations />
 
         <section id="contact">
+          <FinanceBackdrop variant="dark" seed={11} className="fb-mid" />
           <div className="wrap contact-grid">
             <div className="contact-info" data-reveal>
               <span className="kicker">Əlaqə</span>
@@ -650,6 +661,7 @@ export default function Home() {
       </main>
 
       <footer>
+        <FinanceBackdrop variant="dark" seed={12} showChart={false} className="fb-whisper" />
         <div className="footer-marquee" aria-label="Əlaqə məlumatları və sosial hesablar">
           <div className="footer-marquee-track">
             {[0, 1].map((group) => (
