@@ -54,7 +54,7 @@ export default function Recommendations() {
 
   return (
     <section className="recommendations" id="recommendations">
-      <FinanceBackdrop variant="light" seed={10} className="fb-soft" />
+      <FinanceBackdrop variant="dark" seed={10} className="fb-soft" />
       <div className="wrap">
         <div className="section-head" data-reveal>
           <span className="kicker">MÜŞTƏRİ RƏYLƏRİ</span>

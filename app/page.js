@@ -243,7 +243,7 @@ export default function Home() {
 
         {/* ABOUT */}
         <section className="about" id="about">
-          <FinanceBackdrop variant="light" seed={2} className="fb-soft" />
+          <FinanceBackdrop variant="dark" seed={2} className="fb-soft" />
           <div className="wrap">
             <div className="about-grid">
               <div className="about-left">
@@ -336,7 +336,7 @@ export default function Home() {
 
         {/* SERVICES */}
         <section className="services" id="services">
-          <FinanceBackdrop variant="light" seed={3} className="fb-soft" />
+          <FinanceBackdrop variant="dark" seed={3} className="fb-soft" />
           <div className="wrap">
             <div className="section-head" data-reveal>
               <span className="kicker">XİDMƏTLƏRİMİZ</span>
@@ -392,7 +392,7 @@ export default function Home() {
 
         {/* PROCESS */}
         <section className="process">
-          <FinanceBackdrop variant="light" seed={5} className="fb-soft" />
+          <FinanceBackdrop variant="dark" seed={5} className="fb-soft" />
           <div className="wrap">
             <div className="section-head" data-reveal>
               <span className="kicker">Əməkdaşlıq prosesi</span>
@@ -436,7 +436,7 @@ export default function Home() {
 
         {/* STATE LOGOS */}
         <div className="partners-marquee" aria-label="Dövlət qurumları">
-          <FinanceBackdrop variant="light" seed={6} showChart={false} className="fb-whisper" />
+          <FinanceBackdrop variant="dark" seed={6} showChart={false} className="fb-whisper" />
           <div className="wrap">
             <p className="partners-kicker">Dövlət qurumları və rəsmi portallar</p>
           </div>
@@ -469,7 +469,7 @@ export default function Home() {
         </div>
 
         <div className="trust">
-          <FinanceBackdrop variant="light" seed={13} showChart={false} className="fb-whisper" />
+          <FinanceBackdrop variant="dark" seed={13} showChart={false} className="fb-whisper" />
           <div className="wrap trust-grid">
             <div className="trust-item" data-reveal>
               <div className="trust-num" data-count-to={100} data-count-suffix="+">100+</div>
@@ -496,7 +496,7 @@ export default function Home() {
 
         {/* APPROACH */}
         <section className="approach" id="approach">
-          <FinanceBackdrop variant="light" seed={7} className="fb-soft" />
+          <FinanceBackdrop variant="dark" seed={7} className="fb-soft" />
           <div className="wrap">
             <div className="section-head" data-reveal>
               <span className="kicker">Yanaşımız</span>
