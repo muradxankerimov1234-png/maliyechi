@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 export default function FinanceBackdrop({
   variant = "light",
   seed = 0,
@@ -5,6 +9,76 @@ export default function FinanceBackdrop({
   showNumbers = true,
   className = "",
 }) {
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!finePointer || reduceMotion) return;
+
+    const section = root.closest("section, .trust, .partners-marquee, .values-marquee, footer, .hero");
+    if (!section) return;
+
+    let raf = 0;
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    let active = false;
+
+    const tick = () => {
+      raf = 0;
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      root.style.setProperty("--spot-x", `${cx.toFixed(1)}px`);
+      root.style.setProperty("--spot-y", `${cy.toFixed(1)}px`);
+      root.style.setProperty("--spot-o", active ? "1" : "0");
+      if (active && (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4)) {
+        raf = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const ensure = () => { if (!raf) raf = window.requestAnimationFrame(tick); };
+
+    const onEnter = (e) => {
+      const r = section.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      cx = tx;
+      cy = ty;
+      active = true;
+      root.classList.add("is-spot-active");
+      ensure();
+    };
+
+    const onMove = (e) => {
+      const r = section.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      active = true;
+      root.classList.add("is-spot-active");
+      ensure();
+    };
+
+    const onLeave = () => {
+      active = false;
+      root.classList.remove("is-spot-active");
+      ensure();
+    };
+
+    section.addEventListener("pointerenter", onEnter, { passive: true });
+    section.addEventListener("pointermove", onMove, { passive: true });
+    section.addEventListener("pointerleave", onLeave, { passive: true });
+
+    return () => {
+      section.removeEventListener("pointerenter", onEnter);
+      section.removeEventListener("pointermove", onMove);
+      section.removeEventListener("pointerleave", onLeave);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
   // deterministic variety per section (no randomness at runtime -> stable SSR/CSR)
   const n = Math.abs(Number(seed) || 0);
   const pick = (arr, offset = 0) => arr[(n + offset) % arr.length];
@@ -61,9 +135,11 @@ export default function FinanceBackdrop({
 
   return (
     <div
+      ref={rootRef}
       className={`finance-backdrop fb-${variant} ${className}`.trim()}
       aria-hidden="true"
     >
+      <div className="fb-mouse-spot" />
       <div
         className="fb-glow fb-glow-a"
         style={{ animationDuration: `${24 + (n % 7) * 3}s` }}

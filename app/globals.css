@@ -155,8 +155,8 @@ html.js .hero-visual[data-reveal].is-visible {
       rgba(19, 7, 11, 0.24) 100%
     ),
     var(--grad);
-  background-size: 100% 100%, 200% 200%;
-  background-position: 0% 0%, 0% 50%;
+  background-size: 100% 100%, 220% 220%;
+  background-position: 0% 0%, 50% 50%;
   color: #fff;
   font-weight: 700;
   font-size: 14px;
@@ -166,8 +166,8 @@ html.js .hero-visual[data-reveal].is-visible {
     0 10px 28px rgba(197, 31, 58, 0.32),
     0 8px 22px rgba(19, 7, 11, 0.28);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.28s ease, background-position 0.45s ease,
-    color 0.22s ease, border-color 0.22s ease;
+    box-shadow 0.32s ease, background-position 0.18s ease,
+    color 0.22s ease, border-color 0.28s ease, filter 0.28s ease;
   cursor: pointer;
   position: relative;
   overflow: hidden;
@@ -175,104 +175,93 @@ html.js .hero-visual[data-reveal].is-visible {
   white-space: nowrap;
   --mx: 50%;
   --my: 50%;
-  --wave-delay: 0s;
+  --mxp: 50%;
+  --myp: 50%;
+  --mag-x: 0px;
+  --mag-y: 0px;
 }
 
-/* Frosted glass light pool under the cursor — only on the hovered button */
+/* Cursor-tracked lacquer sheen (follows mouse, disappears on leave) */
 .btn::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px;
   border-radius: inherit;
-  background: radial-gradient(
-    circle 130px at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.52) 0%,
-    rgba(245, 46, 77, 0.34) 32%,
-    rgba(231, 182, 191, 0.16) 58%,
-    transparent 80%
-  );
-  filter: blur(7px);
+  background:
+    radial-gradient(
+      180px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 244, 246, 0.18) 18%,
+      rgba(245, 46, 77, 0.2) 34%,
+      rgba(245, 46, 77, 0.0) 62%
+    ),
+    radial-gradient(
+      520px circle at var(--mx) var(--my),
+      rgba(245, 46, 77, 0.18) 0%,
+      rgba(133, 14, 39, 0.0) 55%
+    );
   opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 0.28s ease,
-    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: -1;
+  transition: opacity 0.32s ease;
+  z-index: 0;
   pointer-events: none;
+  mix-blend-mode: screen;
 }
 
 .btn:hover::before,
-.btn:focus-visible::before {
+.btn:focus-visible::before,
+.btn.is-fx-hover::before {
   opacity: 1;
-  transform: scale(1);
 }
 
-/* Blurred glass light waves expanding from the cursor, per button */
+/* One-shot crimson scan sweep on enter (creative, not looping while stuck) */
 .btn::after {
   content: "";
   position: absolute;
-  left: var(--mx);
-  top: var(--my);
-  width: 320px;
-  height: 320px;
-  margin-left: -160px;
-  margin-top: -160px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    transparent 0 14%,
-    rgba(255, 255, 255, 0.46) 19%,
-    rgba(245, 46, 77, 0.26) 24%,
-    rgba(255, 255, 255, 0.08) 29%,
-    transparent 34%,
-    transparent 44%,
-    rgba(255, 255, 255, 0.34) 49%,
-    rgba(231, 182, 191, 0.2) 54%,
-    transparent 62%,
-    transparent 70%,
-    rgba(255, 255, 255, 0.22) 75%,
-    transparent 82%
+  top: -20%;
+  left: -45%;
+  width: 55%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.02) 28%,
+    rgba(255, 255, 255, 0.28) 46%,
+    rgba(245, 46, 77, 0.22) 52%,
+    rgba(255, 255, 255, 0.06) 60%,
+    transparent 78%
   );
-  filter: blur(5px);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  transform: scale(0.06);
+  transform: translateX(-140%) skewX(-18deg);
   opacity: 0;
-  animation: btnGlassWaves 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite paused;
-  animation-delay: var(--wave-delay);
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
 }
 
-.btn:hover::after,
-.btn:focus-visible::after {
-  animation-play-state: running;
+.btn.is-fx-enter::after {
+  animation: btnScanSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
-@keyframes btnGlassWaves {
-  0% {
-    transform: scale(0.06);
-    opacity: 0;
-  }
-  14% {
-    opacity: 0.95;
-  }
-  70% {
-    opacity: 0.65;
-  }
-  100% {
-    transform: scale(1.12);
-    opacity: 0;
-  }
+@keyframes btnScanSweep {
+  0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateX(320%) skewX(-18deg); opacity: 0; }
 }
 
-.btn:hover {
-  background-position: 0% 0%, 100% 50%;
-  border-color: rgba(231, 182, 191, 0.68);
-  transform: translateY(-3px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 18px 38px rgba(245, 46, 77, 0.42),
-    0 12px 30px rgba(133, 14, 39, 0.36),
-    0 0 32px rgba(245, 46, 77, 0.3);
+.btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn:hover,
+.btn.is-fx-hover {
+  background-position: 0% 0%, calc(30% + (var(--mxp) * 0.4)) calc(30% + (var(--myp) * 0.4));
+  border-color: rgba(245, 126, 144, 0.72);
+  transform: translate(var(--mag-x), calc(-3px + var(--mag-y)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 18px 40px rgba(245, 46, 77, 0.36),
+    0 10px 28px rgba(133, 14, 39, 0.34),
+    0 0 0 1px rgba(245, 46, 77, 0.2),
+    0 0 36px rgba(245, 46, 77, 0.18);
+  filter: saturate(1.06);
 }
 
 .btn:active {
@@ -4368,4 +4357,309 @@ footer {
   }
   .finance-backdrop .fb-line-run { display: none; }
   .finance-backdrop .fb-tick { opacity: 0.25; }
+}
+
+/* ============================================================
+   CURSOR-TRACKED PREMIUM FX (desktop pointer only)
+   - .fx-cursor-glow: injected by ButtonWaves.js on hovered element
+   - .fb-mouse-spot: soft red light following cursor inside a section
+   JS sets --mx/--my (and glow position). CSS handles visuals.
+   On mouseleave JS removes .is-fx-hover and vars -> full reset.
+   ============================================================ */
+.fx-cursor-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 180px;
+  height: 180px;
+  margin: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(245, 46, 77, 0.38) 24%,
+    rgba(197, 31, 58, 0.2) 46%,
+    rgba(133, 14, 39, 0.0) 72%);
+  filter: blur(10px);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+
+.is-fx-hover > .fx-cursor-glow {
+  opacity: 1;
+}
+
+/* Creative card/row hover: a moving specular border follows the cursor */
+.card::after,
+.step::after,
+.approach-item::after,
+.rec-card::after,
+.partner-logo::after,
+.contact-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 46, 77, 0.95) 0%,
+    rgba(197, 31, 58, 0.55) 18%,
+    rgba(231, 182, 191, 0.12) 34%,
+    rgba(255,255,255,0) 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.card.is-fx-hover::after,
+.step.is-fx-hover::after,
+.approach-item.is-fx-hover::after,
+.rec-card.is-fx-hover::after,
+.partner-logo.is-fx-hover::after,
+.contact-row.is-fx-hover::after {
+  opacity: 1;
+}
+
+/* pkg-card keeps ::after for top line; give it a cursor-follow border via outline glow */
+.pkg-card.is-fx-hover {
+  box-shadow: 0 22px 46px rgba(19, 7, 11, 0.28),
+    0 0 0 1px rgba(245, 46, 77, 0.55),
+    0 0 36px rgba(197, 31, 58, 0.2),
+    inset 0 0 0 1px rgba(245,46,77,0.15);
+}
+
+/* service detail / package detail buttons get same border feel */
+.service-detail-btn::before,
+.pkg-detail-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 46, 77, 0.9) 0%,
+    rgba(197, 31, 58, 0.45) 22%,
+    rgba(255,255,255,0) 62%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.service-detail-btn.is-fx-hover::before,
+.pkg-detail-btn.is-fx-hover::before { opacity: 1; }
+
+/* slight magnetic movement on selected items */
+.service-detail-btn.is-fx-hover,
+.pkg-detail-btn.is-fx-hover,
+.partner-logo.is-fx-hover,
+.contact-row.is-fx-hover {
+  transform: translate(var(--mag-x, 0px), calc(-3px + var(--mag-y, 0px)));
+}
+
+/* Keep content above the glow in cards/buttons */
+.is-fx-hover {
+  isolation: isolate;
+}
+
+/* Nav links: subtle cursor-follow red light */
+.main-nav .nav-item > a,
+.mobile-nav-inner > a:not(.btn),
+.nav-popup-list a,
+.nav-popup-link,
+.nav-popup-phone,
+.nav-popup-socials a,
+.footer-links a,
+.contact-socials a,
+.footer-marquee-group a {
+  position: relative;
+  overflow: hidden;
+}
+
+.main-nav .nav-item > a .fx-cursor-glow,
+.mobile-nav-inner > a:not(.btn) .fx-cursor-glow,
+.nav-popup-list a .fx-cursor-glow,
+.nav-popup-link .fx-cursor-glow,
+.nav-popup-phone .fx-cursor-glow,
+.nav-popup-socials a .fx-cursor-glow,
+.footer-links a .fx-cursor-glow,
+.contact-socials a .fx-cursor-glow,
+.footer-marquee-group a .fx-cursor-glow {
+  width: 120px;
+  height: 120px;
+  filter: blur(12px);
+  mix-blend-mode: normal;
+  background: radial-gradient(circle,
+    rgba(245, 46, 77, 0.45) 0%,
+    rgba(197, 31, 58, 0.22) 42%,
+    rgba(133, 14, 39, 0) 72%);
+}
+
+/* Nav item hover: keep existing red text/glow but make it react only while hovered */
+.main-nav .nav-item > a.is-fx-hover {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateY(-1px);
+}
+.main-nav .nav-item > a.is-fx-hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Popup/menu links lift */
+.nav-popup-list a,
+.nav-popup-link,
+.footer-links a,
+.contact-socials a {
+  transition: color 0.25s ease, transform 0.25s ease, text-shadow 0.25s ease;
+}
+.nav-popup-list a.is-fx-hover,
+.nav-popup-link.is-fx-hover,
+.footer-links a.is-fx-hover,
+.contact-socials a.is-fx-hover {
+  transform: translateX(3px);
+  color: #fff;
+  text-shadow: 0 0 18px rgba(245, 46, 77, 0.35);
+}
+.nav-popup-phone.is-fx-hover {
+  color: #fff;
+  text-shadow: 0 0 24px rgba(245, 46, 77, 0.45);
+}
+
+/* Service detail / package detail buttons: cursor glow + red lift */
+.service-detail-btn,
+.pkg-detail-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease, color 0.28s ease;
+}
+.service-detail-btn .fx-cursor-glow,
+.pkg-detail-btn .fx-cursor-glow {
+  width: 160px;
+  height: 160px;
+}
+.service-detail-btn.is-fx-hover,
+.pkg-detail-btn.is-fx-hover {
+  transform: translateY(-3px);
+  border-color: rgba(197, 31, 58, 0.5);
+  box-shadow: 0 14px 30px rgba(197, 31, 58, 0.16), 0 0 0 1px rgba(245, 46, 77, 0.12);
+}
+
+/* Cards: cursor-tracked ruby glow (hover only) */
+.card .fx-cursor-glow,
+.pkg-card .fx-cursor-glow,
+.step .fx-cursor-glow,
+.approach-item .fx-cursor-glow,
+.rec-card .fx-cursor-glow,
+.partner-logo .fx-cursor-glow,
+.contact-row .fx-cursor-glow {
+  width: 260px;
+  height: 260px;
+  filter: blur(18px);
+  background: radial-gradient(circle,
+    rgba(245, 46, 77, 0.34) 0%,
+    rgba(197, 31, 58, 0.22) 28%,
+    rgba(133, 14, 39, 0.12) 48%,
+    rgba(133, 14, 39, 0) 72%);
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+.card.is-fx-hover,
+.pkg-card.is-fx-hover {
+  box-shadow: 0 22px 46px rgba(19, 7, 11, 0.28),
+    0 0 0 1px rgba(245, 46, 77, 0.28),
+    0 0 40px rgba(197, 31, 58, 0.16);
+}
+
+.step.is-fx-hover,
+.approach-item.is-fx-hover,
+.rec-card.is-fx-hover,
+.partner-logo.is-fx-hover,
+.contact-row.is-fx-hover {
+  border-color: rgba(245, 46, 77, 0.45) !important;
+  box-shadow: 0 18px 38px rgba(197, 31, 58, 0.16), 0 0 28px rgba(245, 46, 77, 0.12);
+}
+
+/* Make sure card content stays above the cursor glow */
+.card > *:not(.fx-cursor-glow),
+.pkg-card > *:not(.fx-cursor-glow),
+.step > *:not(.fx-cursor-glow),
+.approach-item > *:not(.fx-cursor-glow),
+.rec-card > *:not(.fx-cursor-glow),
+.partner-logo > *:not(.fx-cursor-glow),
+.contact-row > *:not(.fx-cursor-glow),
+.btn > *:not(.fx-cursor-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Footer / socials cursor glow smaller */
+.contact-socials a,
+.footer-marquee-group a {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Mouse spotlight inside sections (desktop) */
+.fb-mouse-spot {
+  position: absolute;
+  left: var(--spot-x, 50%);
+  top: var(--spot-y, 30%);
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  margin-top: -210px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(245, 46, 77, 0.28) 0%,
+    rgba(197, 31, 58, 0.2) 28%,
+    rgba(133, 14, 39, 0.12) 46%,
+    rgba(133, 14, 39, 0) 72%);
+  filter: blur(28px);
+  opacity: calc(var(--spot-o, 0) * 0.9);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+}
+
+.fb-light .fb-mouse-spot {
+  background: radial-gradient(circle,
+    rgba(245, 46, 77, 0.16) 0%,
+    rgba(197, 31, 58, 0.12) 30%,
+    rgba(133, 14, 39, 0.06) 48%,
+    rgba(133, 14, 39, 0) 72%);
+  mix-blend-mode: normal;
+}
+
+.finance-backdrop.is-spot-active .fb-mouse-spot {
+  transition: opacity 0.25s ease;
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  .fb-mouse-spot,
+  .fx-cursor-glow {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-mouse-spot {
+    display: none !important;
+  }
+  .fx-cursor-glow {
+    transition: none !important;
+  }
 }
