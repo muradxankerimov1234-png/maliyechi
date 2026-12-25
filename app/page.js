@@ -109,28 +109,89 @@ export default function Home() {
               <defs>
                 <linearGradient id="heroChartG" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#850E27" stopOpacity="0" />
-                  <stop offset="35%" stopColor="#C51F3A" stopOpacity="0.9" />
-                  <stop offset="75%" stopColor="#F52E4D" stopOpacity="0.95" />
+                  <stop offset="18%" stopColor="#C51F3A" stopOpacity="0.95" />
+                  <stop offset="52%" stopColor="#F52E4D" stopOpacity="1" />
+                  <stop offset="82%" stopColor="#C51F3A" stopOpacity="0.95" />
                   <stop offset="100%" stopColor="#850E27" stopOpacity="0" />
                 </linearGradient>
+                <linearGradient id="heroChartFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#F52E4D" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="#F52E4D" stopOpacity="0" />
+                </linearGradient>
+                <filter id="heroGlow" x="-5%" y="-20%" width="110%" height="160%">
+                  <feGaussianBlur stdDeviation="6" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <path
+                  id="heroChartPath"
+                  d="M0,610 90,585 180,600 300,520 390,545 510,455 600,480 720,390 810,420 930,330 1020,355 1140,255 1230,285 1350,190 1440,210"
+                />
               </defs>
+
               <g className="hero-grid">
                 <line x1="0" y1="120" x2="1440" y2="120" />
                 <line x1="0" y1="240" x2="1440" y2="240" />
                 <line x1="0" y1="360" x2="1440" y2="360" />
                 <line x1="0" y1="480" x2="1440" y2="480" />
                 <line x1="0" y1="600" x2="1440" y2="600" />
+                <line x1="120" y1="0" x2="120" y2="720" />
                 <line x1="240" y1="0" x2="240" y2="720" />
+                <line x1="360" y1="0" x2="360" y2="720" />
                 <line x1="480" y1="0" x2="480" y2="720" />
+                <line x1="600" y1="0" x2="600" y2="720" />
                 <line x1="720" y1="0" x2="720" y2="720" />
+                <line x1="840" y1="0" x2="840" y2="720" />
                 <line x1="960" y1="0" x2="960" y2="720" />
+                <line x1="1080" y1="0" x2="1080" y2="720" />
                 <line x1="1200" y1="0" x2="1200" y2="720" />
+                <line x1="1320" y1="0" x2="1320" y2="720" />
               </g>
-              <polyline className="hero-chart-line hero-chart-line-main" points="0,610 120,570 240,590 360,500 480,520 600,420 720,445 840,340 960,365 1080,260 1200,285 1320,175 1440,195" />
-              <polyline className="hero-chart-line hero-chart-line-sub" points="0,660 160,635 320,645 480,585 640,600 800,520 960,535 1120,455 1280,470 1440,395" />
-              <circle cx="1080" cy="260" r="5" fill="#F52E4D" />
-              <circle cx="1320" cy="175" r="6" fill="#C51F3A" />
+
+              <path
+                className="hero-chart-area"
+                d="M0,610 90,585 180,600 300,520 390,545 510,455 600,480 720,390 810,420 930,330 1020,355 1140,255 1230,285 1350,190 1440,210 L1440,720 L0,720 Z"
+              />
+
+              <polyline
+                className="hero-chart-line hero-chart-line-sub"
+                points="0,660 120,645 240,655 360,600 480,620 600,555 720,575 840,505 960,525 1080,450 1200,470 1320,405 1440,425"
+              />
+
+              <g className="hero-chart-glow" filter="url(#heroGlow)">
+                <use href="#heroChartPath" />
+              </g>
+              <use className="hero-chart-line hero-chart-line-main" href="#heroChartPath" />
+              <use className="hero-chart-line hero-chart-line-trail" href="#heroChartPath" />
+              <use className="hero-chart-line hero-chart-line-draw" href="#heroChartPath" />
+
+              <g className="hero-spark hero-spark-a">
+                <circle r="10" fill="rgba(245,46,77,0.16)" />
+                <circle r="4" fill="#F52E4D" />
+                <circle r="1.6" fill="#fff" />
+              </g>
+              <g className="hero-spark hero-spark-b">
+                <circle r="7" fill="rgba(231,182,191,0.14)" />
+                <circle r="2.8" fill="#E7B6BF" />
+              </g>
             </svg>
+
+            <div className="hero-tickers" aria-hidden="true">
+              <span className="hero-ticker ht-a">+15.8%</span>
+              <span className="hero-ticker ht-b">2,450.00</span>
+              <span className="hero-ticker ht-c">125.50</span>
+              <span className="hero-ticker ht-d">100%</span>
+              <span className="hero-ticker ht-e">2026</span>
+              <span className="hero-ticker ht-f">2023</span>
+              <span className="hero-ticker ht-g">+  −  ×  ÷</span>
+              <span className="hero-ticker ht-h">=</span>
+              <span className="hero-ticker ht-i">%</span>
+              <span className="hero-ticker ht-j">+4.2%</span>
+              <span className="hero-ticker ht-k">1,280.00</span>
+              <span className="hero-ticker ht-l">÷</span>
+            </div>
           </div>
           <div className="wrap hero-inner">
             <div className="hero-copy">
@@ -418,8 +479,7 @@ export default function Home() {
               </div>
             </div>
             <div className="trust-item" data-reveal>
-              <div className="trust-num" data-count-to={1}>1</div>
-              <div>
+              <div className="trust-copy trust-copy-center">
                 <strong>Etibarlı tərəfdaş</strong>
                 <small>İşlərinizi vahid ünvandan idarə edin</small>
               </div>
